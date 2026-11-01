@@ -872,6 +872,36 @@
       outline: 2px solid #5ce9df;
       outline-offset: 3px;
     }
+
+    /* Sales modules are intentionally unavailable until development is complete. */
+    .under-development-link {
+      opacity: .58;
+      cursor: not-allowed !important;
+      pointer-events: none;
+      filter: saturate(.55);
+    }
+    .under-development-link:hover {
+      padding-left: .9rem !important;
+      background: transparent !important;
+      color: inherit !important;
+      box-shadow: none !important;
+    }
+    .soon-badge {
+      color: #a9baff;
+      background: rgba(139, 92, 246, .14);
+      border: 1px solid rgba(169, 186, 255, .24);
+      font-size: .58rem;
+      letter-spacing: .06em;
+    }
+    .mobile-coming-soon {
+      display: block;
+      margin-top: 2px;
+      color: #a9baff;
+      font-size: .58rem;
+      font-weight: 800;
+      letter-spacing: .09em;
+    }
+
     @media (max-width: 640px) {
       .site-header { background: rgba(5,12,27,.92); }
       .hero h1 { letter-spacing: -.035em; }
@@ -929,19 +959,21 @@
                     <span class="dd-desc">Monitor stock levels</span>
                   </span>
                 </a>
-                <a href="https://ghostkmr.github.io/withstand/salestracker.html" class="dropdown-link">
+                <a href="#" class="dropdown-link under-development-link" aria-disabled="true" tabindex="-1" title="Under Development">
                   <i class="fas fa-chart-line dd-icon"></i>
                   <span class="dd-text">
                     <span class="dd-title">Sales Tracker</span>
-                    <span class="dd-desc">Track store sales</span>
+                    <span class="dd-desc">Under Development</span>
                   </span>
+                  <span class="soon-badge">Coming Soon</span>
                 </a>
-                <a href="https://ghostkmr.github.io/withstand/salesbytender.html" class="dropdown-link">
+                <a href="#" class="dropdown-link under-development-link" aria-disabled="true" tabindex="-1" title="Under Development">
                   <i class="fas fa-receipt dd-icon"></i>
                   <span class="dd-text">
                     <span class="dd-title">Sales by Tender</span>
-                    <span class="dd-desc">Tender-wise breakdown</span>
+                    <span class="dd-desc">Under Development</span>
                   </span>
+                  <span class="soon-badge">Coming Soon</span>
                 </a>
               </div>
             </li>
@@ -1046,8 +1078,8 @@
         <div class="mobile-sub">
           <a href="https://ghostkmr.github.io/withstandinventory/" class="mobile-sub-link"><i class="fas fa-boxes-stacked"></i> StockWise</a>
           <a href="https://ghostkmr.github.io/inventorylevel/" class="mobile-sub-link"><i class="fas fa-layer-group"></i> Stock Level Tracker</a>
-          <a href="https://ghostkmr.github.io/withstand/salestracker.html" class="mobile-sub-link"><i class="fas fa-chart-line"></i> Sales Tracker</a>
-          <a href="https://ghostkmr.github.io/withstand/salesbytender.html" class="mobile-sub-link"><i class="fas fa-receipt"></i> Sales by Tender</a>
+          <a href="#" class="mobile-sub-link under-development-link" aria-disabled="true" tabindex="-1" title="Under Development"><i class="fas fa-chart-line"></i> <span>Sales Tracker <small class="mobile-coming-soon">UNDER DEVELOPMENT</small></span></a>
+          <a href="#" class="mobile-sub-link under-development-link" aria-disabled="true" tabindex="-1" title="Under Development"><i class="fas fa-receipt"></i> <span>Sales by Tender <small class="mobile-coming-soon">UNDER DEVELOPMENT</small></span></a>
         </div>
       </div>
       <div class="mobile-nav-item" data-mobile-dropdown>
@@ -1138,6 +1170,16 @@
       }
 
       /* ================= EVENT LISTENERS ================= */
+
+      /* Block all interaction with modules marked Under Development. */
+      document.querySelectorAll('.under-development-link').forEach(link => {
+        link.addEventListener('click', (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+        });
+        link.setAttribute('aria-disabled', 'true');
+      });
+
       updateLanguage();
 
       themeToggle.addEventListener('click', toggleTheme);
