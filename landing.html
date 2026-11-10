@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
   <title>Withstand | Building Qatar's Future</title>
 
-  <!-- ========== FAVICON (shield emblem, matches brand) ========== -->
+  <!-- ========== FAVICON (shield emblem) ========== -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%236b7280'/%3E%3Cstop offset='100%25' stop-color='%234b5563'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='url(%23g)'/%3E%3Cpath d='M50 18 L74 28 V48 C74 62 63 74 50 80 C37 74 26 62 26 48 V28 Z' fill='none' stroke='white' stroke-width='6' stroke-linejoin='round'/%3E%3Cpath d='M50 30 L66 37 V50 C66 60 58 68 50 72 C42 68 34 60 34 50 V37 Z' fill='white' opacity='0.9'/%3E%3C/svg%3E">
   <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%236b7280'/%3E%3Cpath d='M50 18 L74 28 V48 C74 62 63 74 50 80 C37 74 26 62 26 48 V28 Z' fill='none' stroke='white' stroke-width='6' stroke-linejoin='round'/%3E%3Cpath d='M50 30 L66 37 V50 C66 60 58 68 50 72 C42 68 34 60 34 50 V37 Z' fill='white' opacity='0.9'/%3E%3C/svg%3E">
 
@@ -13,6 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
   <style>
     /* ---------- CSS Variables ---------- */
     :root {
@@ -907,6 +908,219 @@
       .hero h1 { letter-spacing: -.035em; }
     }
 
+    /* ========== THIRD EYE (AI) STYLES ========== */
+    .third-eye-float {
+      position: fixed;
+      right: 24px;
+      bottom: 100px;
+      z-index: 9999;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #1f3a2e, #0d1814);
+      border: 2px solid #53df91;
+      box-shadow: 0 0 24px rgba(83, 223, 145, 0.45), 0 8px 32px rgba(0,0,0,0.6);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.3s;
+      animation: tePulse 3s ease-in-out infinite;
+      color: #53df91;
+      font-size: 28px;
+    }
+    .third-eye-float:hover {
+      transform: scale(1.12);
+      box-shadow: 0 0 40px rgba(83, 223, 145, 0.7), 0 12px 40px rgba(0,0,0,0.7);
+    }
+    .third-eye-float .pupil {
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #0a0f0d;
+      border: 3px solid #53df91;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s;
+    }
+    @keyframes tePulse {
+      0%, 100% { box-shadow: 0 0 24px rgba(83,223,145,0.45), 0 8px 32px rgba(0,0,0,0.6); }
+      50% { box-shadow: 0 0 44px rgba(83,223,145,0.75), 0 8px 32px rgba(0,0,0,0.6); }
+    }
+
+    .third-eye-popup {
+      position: fixed;
+      right: 100px;
+      bottom: 100px;
+      z-index: 9998;
+      width: 440px;
+      max-width: calc(100vw - 48px);
+      background: #14201c;
+      border: 1px solid #2d4239;
+      border-radius: 20px;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.8), 0 0 40px rgba(83,223,145,0.08);
+      padding: 22px 20px 18px;
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+      animation: teSlideUp 0.3s ease-out;
+      backdrop-filter: blur(12px);
+      font-family: 'Inter', system-ui, sans-serif;
+      color: #eef6f0;
+    }
+    .third-eye-popup.active { display: flex; }
+    @keyframes teSlideUp {
+      from { opacity: 0; transform: translateY(20px) scale(0.96); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .third-eye-popup .popup-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid #2d4239;
+      padding-bottom: 12px;
+    }
+    .third-eye-popup .popup-header .eye-icon {
+      font-size: 22px;
+      color: #53df91;
+      animation: teBlink 4s infinite;
+    }
+    @keyframes teBlink {
+      0%, 90%, 100% { opacity: 1; }
+      95% { opacity: 0.2; }
+    }
+    .third-eye-popup .popup-header h2 {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: #53df91;
+    }
+    .third-eye-popup .popup-header h2 span {
+      color: #9aaba2;
+      font-weight: 400;
+      font-size: 0.75rem;
+      text-transform: none;
+      letter-spacing: 0;
+      margin-left: 6px;
+    }
+    .third-eye-popup .popup-body {
+      font-size: 0.92rem;
+      line-height: 1.65;
+      min-height: 100px;
+      color: #eef6f0;
+    }
+    .third-eye-popup .popup-body .insight-line {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+      padding: 6px 0;
+    }
+    .third-eye-popup .popup-body .tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 2px 8px;
+      border-radius: 12px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .tag-tally   { background: #183425; color: #53df91; }
+    .tag-waste   { background: #332b17; color: #f5c96a; }
+    .tag-sell    { background: #1a2e3d; color: #53a5df; }
+    .tag-store   { background: #2a1f2e; color: #c9a0ff; }
+    .tag-short   { background: #351b1b; color: #ff7777; }
+    .tag-excess  { background: #332b17; color: #f5c96a; }
+    .tag-info    { background: #1e2a24; color: #9aaba2; }
+    .third-eye-popup .popup-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #2d4239;
+      padding-top: 12px;
+      gap: 10px;
+    }
+    .third-eye-popup .popup-footer .dot-indicator {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+      flex-wrap: wrap;
+      max-width: 260px;
+    }
+    .dot-indicator .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #2d4239;
+      transition: background 0.3s, transform 0.2s;
+    }
+    .dot-indicator .dot.active {
+      background: #53df91;
+      box-shadow: 0 0 8px #53df91;
+      transform: scale(1.3);
+    }
+    .dot-indicator .dot.visited { background: #2e4a3a; }
+    .third-eye-popup .popup-footer .close-btn {
+      background: transparent;
+      border: 1px solid #2d4239;
+      color: #9aaba2;
+      border-radius: 8px;
+      padding: 4px 12px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .third-eye-popup .popup-footer .close-btn:hover {
+      border-color: #ff7777;
+      color: #ff7777;
+    }
+    .third-eye-popup .popup-footer .counter {
+      font-size: 11px;
+      color: #9aaba2;
+      white-space: nowrap;
+    }
+    /* Summary panel inside popup */
+    .te-summary {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .te-summary .te-card {
+      background: #0c1210;
+      border: 1px solid #2d4239;
+      border-radius: 8px;
+      padding: 6px 8px;
+    }
+    .te-summary .te-card .lbl {
+      font-size: 9px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: #9aaba2;
+      font-weight: 600;
+    }
+    .te-summary .te-card .val {
+      font-size: 14px;
+      font-weight: 800;
+      margin-top: 1px;
+    }
+    .te-summary .te-card .val.green { color: #53df91; }
+    .te-summary .te-card .val.amber { color: #f5c96a; }
+    .te-summary .te-card .val.red { color: #ff7777; }
+
+    @media (max-width: 600px) {
+      .third-eye-popup {
+        right: 12px; left: 12px; bottom: 92px;
+        width: auto; max-width: none; padding: 16px;
+      }
+      .third-eye-float {
+        width: 54px; height: 54px; font-size: 22px;
+        right: 16px; bottom: 90px;
+      }
+    }
   </style>
 </head>
 <body>
@@ -977,6 +1191,7 @@
                 </a>
               </div>
             </li>
+
             <li class="nav-item" data-dropdown>
               <button class="nav-link" aria-expanded="false">
                 <span>Master Bots</span>
@@ -997,13 +1212,11 @@
         </nav>
 
         <div class="header-actions">
-
           <button class="theme-switch" id="themeToggle" role="switch" aria-checked="false" aria-label="Toggle dark mode">
             <i class="fas fa-sun"></i>
             <i class="fas fa-moon"></i>
             <span class="theme-knob"></span>
           </button>
-
           <button class="menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false">
             <i class="fas fa-bars"></i>
           </button>
@@ -1082,6 +1295,7 @@
           <a href="#" class="mobile-sub-link under-development-link" aria-disabled="true" tabindex="-1" title="Under Development"><i class="fas fa-receipt"></i> <span>Sales by Tender <small class="mobile-coming-soon">UNDER DEVELOPMENT</small></span></a>
         </div>
       </div>
+
       <div class="mobile-nav-item" data-mobile-dropdown>
         <button class="mobile-nav-link">
           <span>Master Bots</span>
@@ -1102,6 +1316,29 @@
     </div>
   </aside>
 
+  <!-- ========== THIRD EYE AI POPUP ========== -->
+  <div class="third-eye-float" id="eyeFloat" title="Third Eye — click to toggle insights">
+    <i class="bi bi-eye-fill"></i>
+    <div class="pupil" id="eyePupil"></div>
+  </div>
+
+  <div class="third-eye-popup" id="thirdEyePopup">
+    <div class="popup-header">
+      <span class="eye-icon"><i class="bi bi-eye-fill"></i></span>
+      <h2>Third Eye <span id="popupSubtitle">· current month insights</span></h2>
+    </div>
+    <div class="popup-body" id="popupBody">
+      <div style="color:#9aaba2;font-style:italic;">Connecting to stores…</div>
+    </div>
+    <div class="popup-footer">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div class="dot-indicator" id="dotIndicator"></div>
+        <span class="counter" id="insightCounter">0 / 0</span>
+      </div>
+      <button class="close-btn" id="closePopupBtn">Dismiss</button>
+    </div>
+  </div>
+
   <script>
     (function() {
       'use strict';
@@ -1113,7 +1350,10 @@
           brandTagline: "Building Qatar's Future",
           navHome: "Home",
           fabLabel: "About",
-          fabName: "Developer"
+          fabName: "Developer",
+          heroWithstand: "Withstand",
+          heroTitle1: "Building the future of",
+          heroTitle2: "Qatar's enterprises"
         }
       };
 
@@ -1171,7 +1411,6 @@
 
       /* ================= EVENT LISTENERS ================= */
 
-      /* Block all interaction with modules marked Under Development. */
       document.querySelectorAll('.under-development-link').forEach(link => {
         link.addEventListener('click', (event) => {
           event.preventDefault();
@@ -1353,12 +1592,2025 @@
       updateLanguage();
 
     })();
+
+    /* ============================================================
+       THIRD EYE — Store Inventory AI
+       ============================================================ */
+    (function() {
+      "use strict";
+
+      const STORES = {
+        "west walk":    "https://script.google.com/macros/s/AKfycbztbc2rtuc-xp7zQSDyeDpcMOeOFxmhdadm3seMB46LQOrNqAAKU1EZb5j3JLuR5GVA3A/exec",
+        "iconic":       "https://script.google.com/macros/s/AKfycbxOPBHJlmk_LeDVLv-OzaEU9_DK1V0Xyv9ru069ZFtqET_Qvr0o9-co4nzSBpFlEmt9Hg/exec",
+        "gate mall":    "https://script.google.com/macros/s/AKfycbz8194pepiIjOKrr_V1HIizNHmjbQ6kuAZrPsKGNcNlHdaQ5CF5PlecoMTCL_BM1HnU6A/exec",
+        "bani hajir":   "https://script.google.com/macros/s/AKfycbymQ6JIuEMTOThFTQnFtCcNlkhxS7taM9pF6gUpKsu5cQCEJ1qjs7VT5waCBXAUHP6P/exec",
+        "al mashaf":    "https://script.google.com/macros/s/AKfycby-Y2arnltnU-iFKVO-AuJn0YqbQPLgJ2HyJrx3EWDjrQUl8Nu8DpiHJ7hhVZ217ETuzA/exec"
+      };
+
+      const STORE_LABELS = {
+        "west walk": "West Walk", "iconic": "Iconic", "gate mall": "Gate Mall",
+        "bani hajir": "Bani Hajir", "al mashaf": "Al Mashaf"
+      };
+
+      function getCurrentMonthName() {
+        const d = new Date();
+        return d.toLocaleString('en-US', { month: 'long', year: 'numeric' });
+      }
+      function getCurrentMonthKey() {
+        const d = new Date();
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+      }
+
+      const state = {
+        stores: {},
+        allRecords: [],
+        insights: [],
+        currentInsight: 0,
+        popupOpen: false,
+        loading: false,
+        lastUpdated: null,
+        currentMonth: getCurrentMonthName(),
+        currentMonthKey: getCurrentMonthKey()
+      };
+
+      const $ = id => document.getElementById(id);
+      const popup = $('thirdEyePopup');
+      const popupBody = $('popupBody');
+      const eyeFloat = $('eyeFloat');
+      const closeBtn = $('closePopupBtn');
+      const dotIndicator = $('dotIndicator');
+      const insightCounter = $('insightCounter');
+
+      function jsonp(url, action, extra = {}, timeout = 15000) {
+        return new Promise((resolve, reject) => {
+          const cb = 'te_' + Date.now() + '_' + Math.random().toString(36).slice(2);
+          const script = document.createElement('script');
+          let timer = setTimeout(() => { cleanup(); reject(new Error('Timeout')); }, timeout);
+          function cleanup() {
+            clearTimeout(timer);
+            try { delete window[cb]; } catch (e) {}
+            script.remove();
+          }
+          window[cb] = (data) => { cleanup(); resolve(data); };
+          script.onerror = () => { cleanup(); reject(new Error('Script error')); };
+          const params = { action, callback: cb, ...extra };
+          const q = new URLSearchParams(params).toString();
+          script.src = url + '?' + q;
+          document.head.appendChild(script);
+        });
+      }
+
+      function normaliseRecord(r, sheetName, storeKey) {
+        const num = v => { if (v === null || v === undefined || v === '') return null; const n = Number(v); return isFinite(n) ? n : null; };
+        const dateRaw = r.date || r.Date || r.inventoryDate || '';
+        let date = '';
+        if (typeof dateRaw === 'string') {
+          const m = dateRaw.match(/^(\d{4}-\d{2}-\d{2})/);
+          if (m) date = m[1];
+        }
+        const code = String(r.itemCode || r.code || '').trim();
+        const name = String(r.itemName || r.name || '').trim();
+        const opening = num(r.opening) ?? 0;
+        const receiving = num(r.receiving) ?? 0;
+        const transferIn = num(r.transferIn) ?? 0;
+        const transferOut = num(r.transferOut) ?? 0;
+        const waste = num(r.waste) ?? 0;
+        const sold = num(r.sold) ?? 0;
+        const closing = num(r.closing) ?? (opening + receiving + transferIn - transferOut - waste - sold);
+        const physical = num(r.physicalCount ?? r.physical ?? r.actual);
+        const variance = num(r.variance) ?? (physical === null ? null : physical - closing);
+
+        return {
+          store: storeKey, storeLabel: STORE_LABELS[storeKey] || storeKey,
+          sheet: sheetName, date, code, name,
+          opening, receiving, transferIn, transferOut, waste, sold,
+          closing, physical, variance
+        };
+      }
+
+      async function fetchStoreCurrentMonth(storeKey) {
+        const url = STORES[storeKey];
+        if (!url) return { items: [], records: [], error: 'No URL' };
+
+        try {
+          const itemsResp = await jsonp(url, 'items');
+          if (itemsResp?.success === false) throw new Error(itemsResp.error || 'Items error');
+          const items = Array.isArray(itemsResp) ? itemsResp
+            : (itemsResp?.items || itemsResp?.data || []);
+          const normalisedItems = items.map(it => ({
+            code: String(it.code || it.itemCode || '').trim(),
+            name: String(it.name || it.itemName || '').trim()
+          })).filter(i => i.code || i.name);
+
+          const monthSheet = state.currentMonth;
+          let records = [];
+          try {
+            const recResp = await jsonp(url, 'records', { sheetName: monthSheet });
+            if (recResp?.success !== false) {
+              const list = Array.isArray(recResp) ? recResp
+                : (recResp?.records || recResp?.data || []);
+              for (const r of list) {
+                records.push(normaliseRecord(r, monthSheet, storeKey));
+              }
+            }
+          } catch (e) {
+            try {
+              const recResp2 = await jsonp(url, 'records', { sheetName: 'Daily Inventory' });
+              if (recResp2?.success !== false) {
+                const list2 = Array.isArray(recResp2) ? recResp2
+                  : (recResp2?.records || recResp2?.data || []);
+                for (const r of list2) {
+                  records.push(normaliseRecord(r, 'Daily Inventory', storeKey));
+                }
+              }
+            } catch (e2) {}
+          }
+
+          return { items: normalisedItems, records, error: null };
+        } catch (err) {
+          return { items: [], records: [], error: err.message };
+        }
+      }
+
+      function buildInsights() {
+        const insights = [];
+        const monthKey = state.currentMonthKey;
+        const records = state.allRecords.filter(r => r.date && r.code && r.date.startsWith(monthKey));
+
+        if (!records.length) {
+          insights.push({ tag: 'info', text: `No records found for <b>${state.currentMonth}</b>. The month may have no entries yet.` });
+          return insights;
+        }
+
+        const byStore = {};
+        records.forEach(r => {
+          if (!byStore[r.store]) byStore[r.store] = {
+            tally: 0, waste: 0, sold: 0, shortages: 0, excess: 0,
+            items: new Set(), topSold: {}, topWaste: {}, dayCount: 0,
+            dates: new Set(), totalVariance: 0
+          };
+          const s = byStore[r.store];
+          s.items.add(r.code);
+          s.dates.add(r.date);
+          if (r.variance !== null) {
+            if (Math.abs(r.variance) < 0.0001) s.tally++;
+            else if (r.variance < -0.0001) s.shortages++;
+            else s.excess++;
+            s.totalVariance += r.variance;
+          }
+          s.waste += r.waste;
+          s.sold += r.sold;
+          if (!s.topSold[r.code] || r.sold > s.topSold[r.code].sold)
+            s.topSold[r.code] = { sold: r.sold, name: r.name };
+          if (!s.topWaste[r.code] || r.waste > s.topWaste[r.code].waste)
+            s.topWaste[r.code] = { waste: r.waste, name: r.name };
+        });
+        Object.values(byStore).forEach(s => { s.dayCount = s.dates.size; });
+
+        const storeKeys = Object.keys(byStore);
+        const totalTally = storeKeys.reduce((a, k) => a + byStore[k].tally, 0);
+        const totalWaste = storeKeys.reduce((a, k) => a + byStore[k].waste, 0);
+        const totalSold = storeKeys.reduce((a, k) => a + byStore[k].sold, 0);
+
+        insights.push({
+          tag: 'info',
+          text: `<b>${state.currentMonth}</b> overview: <span class="num">${records.length}</span> records across <span class="num">${storeKeys.length}</span> stores · <span class="num">${totalTally}</span> tally · <span class="num-waste">${totalWaste.toFixed(1)}</span> waste · <span class="num">${totalSold.toFixed(1)}</span> sold.`
+        });
+
+        let bestTally = null, bestTallyVal = -1;
+        storeKeys.forEach(k => { if (byStore[k].tally > bestTallyVal) { bestTallyVal = byStore[k].tally; bestTally = k; } });
+        if (bestTally && bestTallyVal > 0) {
+          insights.push({ tag: 'tally', text: `<span class="store-name">${STORE_LABELS[bestTally]}</span> leads the month with <span class="num">${bestTallyVal}</span> matched variances (tally).` });
+        }
+
+        let worstWaste = null, worstWasteVal = -1;
+        storeKeys.forEach(k => { if (byStore[k].waste > worstWasteVal) { worstWasteVal = byStore[k].waste; worstWaste = k; } });
+        if (worstWaste && worstWasteVal > 0) {
+          insights.push({ tag: 'waste', text: `<span class="store-name">${STORE_LABELS[worstWaste]}</span> has the highest total waste this month: <span class="num-waste">${worstWasteVal.toFixed(1)}</span> units.` });
+        }
+
+        let mostShort = null, mostShortVal = -1;
+        storeKeys.forEach(k => { if (byStore[k].shortages > mostShortVal) { mostShortVal = byStore[k].shortages; mostShort = k; } });
+        if (mostShort && mostShortVal > 0) {
+          insights.push({ tag: 'short', text: `<span class="store-name">${STORE_LABELS[mostShort]}</span> recorded the most shortages: <span class="num-red">${mostShortVal}</span> negative-variance items.` });
+        }
+
+        let mostExcess = null, mostExcessVal = -1;
+        storeKeys.forEach(k => { if (byStore[k].excess > mostExcessVal) { mostExcessVal = byStore[k].excess; mostExcess = k; } });
+        if (mostExcess && mostExcessVal > 0) {
+          insights.push({ tag: 'excess', text: `<span class="store-name">${STORE_LABELS[mostExcess]}</span> has the most excess-stock items: <span class="num-waste">${mostExcessVal}</span> positive variances.` });
+        }
+
+        storeKeys.forEach(k => {
+          const s = byStore[k];
+          let topItem = null, topSold = 0;
+          for (const [code, v] of Object.entries(s.topSold)) {
+            if (v.sold > topSold) { topSold = v.sold; topItem = { code, ...v }; }
+          }
+          if (topItem && topSold > 0) {
+            insights.push({ tag: 'sell', text: `<span class="store-name">${STORE_LABELS[k]}</span> fast mover: <span class="item-name">${topItem.name || topItem.code}</span> sold <span class="num">${topSold.toFixed(1)}</span> units.` });
+          }
+        });
+
+        storeKeys.forEach(k => {
+          const s = byStore[k];
+          let topItem = null, topWasteVal = 0;
+          for (const [code, v] of Object.entries(s.topWaste)) {
+            if (v.waste > topWasteVal) { topWasteVal = v.waste; topItem = { code, ...v }; }
+          }
+          if (topItem && topWasteVal > 0) {
+            insights.push({ tag: 'waste', text: `<span class="store-name">${STORE_LABELS[k]}</span> top waste item: <span class="item-name">${topItem.name || topItem.code}</span> — <span class="num-waste">${topWasteVal.toFixed(1)}</span> units wasted.` });
+          }
+        });
+
+        storeKeys.forEach(k => {
+          const s = byStore[k];
+          let topSoldItem = null, topSoldVal = 0;
+          for (const [code, v] of Object.entries(s.topSold)) {
+            if (v.sold > topSoldVal) { topSoldVal = v.sold; topSoldItem = { code, ...v }; }
+          }
+          let topWasteItem = null, topWasteVal = 0;
+          for (const [code, v] of Object.entries(s.topWaste)) {
+            if (v.waste > topWasteVal) { topWasteVal = v.waste; topWasteItem = { code, ...v }; }
+          }
+          if (topSoldItem && topWasteItem && topSoldItem.code === topWasteItem.code && topSoldVal > 0 && topWasteVal > 0) {
+            insights.push({ tag: 'sell', text: `<span class="store-name">${STORE_LABELS[k]}</span> alert: <span class="item-name">${topSoldItem.name || topSoldItem.code}</span> is both high-selling (<span class="num">${topSoldVal.toFixed(1)}</span>) and high-waste (<span class="num-waste">${topWasteVal.toFixed(1)}</span>).` });
+          }
+        });
+
+        let mostItems = null, mostItemsVal = 0;
+        storeKeys.forEach(k => { if (byStore[k].items.size > mostItemsVal) { mostItemsVal = byStore[k].items.size; mostItems = k; } });
+        if (mostItems) {
+          insights.push({ tag: 'store', text: `<span class="store-name">${STORE_LABELS[mostItems]}</span> tracks the most SKUs: <span class="num">${mostItemsVal}</span> distinct items.` });
+        }
+
+        let mostDays = null, mostDaysVal = 0;
+        storeKeys.forEach(k => { if (byStore[k].dayCount > mostDaysVal) { mostDaysVal = byStore[k].dayCount; mostDays = k; } });
+        if (mostDays) {
+          insights.push({ tag: 'store', text: `<span class="store-name">${STORE_LABELS[mostDays]}</span> has the most active days: <span class="num">${mostDaysVal}</span> date(s).` });
+        }
+
+        const wasteSorted = storeKeys.slice().sort((a, b) => byStore[b].waste - byStore[a].waste);
+        if (wasteSorted.length > 1) {
+          const top3 = wasteSorted.slice(0, 3).map(k =>
+            `<span class="store-name">${STORE_LABELS[k]}</span> (<span class="num-waste">${byStore[k].waste.toFixed(1)}</span>)`
+          ).join(' · ');
+          insights.push({ tag: 'waste', text: `Waste leaderboard: ${top3}.` });
+        }
+
+        const soldSorted = storeKeys.slice().sort((a, b) => byStore[b].sold - byStore[a].sold);
+        if (soldSorted.length > 1) {
+          const top3 = soldSorted.slice(0, 3).map(k =>
+            `<span class="store-name">${STORE_LABELS[k]}</span> (<span class="num">${byStore[k].sold.toFixed(1)}</span>)`
+          ).join(' · ');
+          insights.push({ tag: 'sell', text: `Sales leaderboard: ${top3}.` });
+        }
+
+        const tallySorted = storeKeys.slice().sort((a, b) => byStore[b].tally - byStore[a].tally);
+        if (tallySorted.length > 1) {
+          const top3 = tallySorted.slice(0, 3).map(k =>
+            `<span class="store-name">${STORE_LABELS[k]}</span> (<span class="num">${byStore[k].tally}</span>)`
+          ).join(' · ');
+          insights.push({ tag: 'tally', text: `Tally leaderboard: ${top3}.` });
+        }
+
+        storeKeys.forEach(k => {
+          const s = byStore[k];
+          if (s.sold > 0 && s.waste > 0) {
+            const ratio = (s.waste / s.sold) * 100;
+            if (ratio > 10) {
+              insights.push({ tag: 'waste', text: `<span class="store-name">${STORE_LABELS[k]}</span> waste ratio is high: <span class="num-waste">${ratio.toFixed(1)}%</span> of units sold were wasted.` });
+            }
+          }
+        });
+
+        const itemStoreCount = {};
+        records.forEach(r => {
+          if (!itemStoreCount[r.code]) itemStoreCount[r.code] = { name: r.name, stores: new Set() };
+          itemStoreCount[r.code].stores.add(r.store);
+        });
+        const universal = Object.entries(itemStoreCount).filter(([_, v]) => v.stores.size === storeKeys.length);
+        if (universal.length > 0) {
+          const top = universal.slice(0, 2).map(([code, v]) => `<span class="item-name">${v.name || code}</span>`).join(', ');
+          insights.push({ tag: 'store', text: `<span class="num">${universal.length}</span> item(s) appear in all ${storeKeys.length} stores — e.g. ${top}.` });
+        }
+
+        const worstVar = records.filter(r => r.variance !== null).sort((a, b) => Math.abs(b.variance) - Math.abs(a.variance))[0];
+        if (worstVar && Math.abs(worstVar.variance) > 0.0001) {
+          const direction = worstVar.variance < 0 ? 'shortage' : 'excess';
+          const cls = worstVar.variance < 0 ? 'num-red' : 'num-waste';
+          insights.push({ tag: worstVar.variance < 0 ? 'short' : 'excess', text: `Largest single ${direction}: <span class="store-name">${worstVar.storeLabel}</span> · <span class="item-name">${worstVar.name || worstVar.code}</span> on ${worstVar.date} → <span class="${cls}">${worstVar.variance > 0 ? '+' : ''}${worstVar.variance.toFixed(1)}</span>.` });
+        }
+
+        let mostWasteItemsStore = null, mostWasteItemsVal = 0;
+        storeKeys.forEach(k => {
+          const cnt = Object.values(byStore[k].topWaste).filter(v => v.waste > 0).length;
+          if (cnt > mostWasteItemsVal) { mostWasteItemsVal = cnt; mostWasteItemsStore = k; }
+        });
+        if (mostWasteItemsStore && mostWasteItemsVal > 0) {
+          insights.push({ tag: 'waste', text: `<span class="store-name">${STORE_LABELS[mostWasteItemsStore]}</span> has <span class="num-waste">${mostWasteItemsVal}</span> distinct items with recorded waste.` });
+        }
+
+        storeKeys.forEach(k => {
+          if (byStore[k].waste === 0 && byStore[k].items.size > 0) {
+            insights.push({ tag: 'tally', text: `<span class="store-name">${STORE_LABELS[k]}</span> recorded <span class="num">zero waste</span> this month — excellent control.` });
+          }
+        });
+
+        storeKeys.forEach(k => {
+          const s = byStore[k];
+          const counted = s.tally + s.shortages + s.excess;
+          if (counted > 0) {
+            const avg = s.totalVariance / counted;
+            if (Math.abs(avg) > 0.5) {
+              const dir = avg > 0 ? 'excess' : 'shortage';
+              const cls = avg > 0 ? 'num-waste' : 'num-red';
+              insights.push({ tag: avg > 0 ? 'excess' : 'short', text: `<span class="store-name">${STORE_LABELS[k]}</span> average variance: <span class="${cls}">${avg > 0 ? '+' : ''}${avg.toFixed(2)}</span> (leaning ${dir}).` });
+            }
+          }
+        });
+
+        const itemVars = {};
+        records.forEach(r => {
+          if (r.variance === null) return;
+          if (!itemVars[r.code]) itemVars[r.code] = { name: r.name, vars: [] };
+          itemVars[r.code].vars.push(r.variance);
+        });
+        let volatile = null, volatileRange = 0;
+        for (const [code, v] of Object.entries(itemVars)) {
+          if (v.vars.length < 2) continue;
+          const range = Math.max(...v.vars) - Math.min(...v.vars);
+          if (range > volatileRange) { volatileRange = range; volatile = { code, name: v.name, range }; }
+        }
+        if (volatile && volatileRange > 1) {
+          insights.push({ tag: 'info', text: `Most volatile item: <span class="item-name">${volatile.name || volatile.code}</span> — variance range of <span class="num-waste">${volatileRange.toFixed(1)}</span> units.` });
+        }
+
+        let mostVolatileStore = null, mostVolatileVal = 0;
+        storeKeys.forEach(k => {
+          const total = byStore[k].shortages + byStore[k].excess;
+          if (total > mostVolatileVal) { mostVolatileVal = total; mostVolatileStore = k; }
+        });
+        if (mostVolatileStore && mostVolatileVal > 0) {
+          insights.push({ tag: 'info', text: `<span class="store-name">${STORE_LABELS[mostVolatileStore]}</span> has the most non-tally entries: <span class="num-waste">${mostVolatileVal}</span> (shortages + excess).` });
+        }
+
+        const itemTallyStatus = {};
+        records.forEach(r => {
+          if (r.variance === null) return;
+          if (!itemTallyStatus[r.code]) itemTallyStatus[r.code] = { name: r.name, allTally: true, count: 0 };
+          itemTallyStatus[r.code].count++;
+          if (Math.abs(r.variance) > 0.0001) itemTallyStatus[r.code].allTally = false;
+        });
+        const perfectTallyItems = Object.values(itemTallyStatus).filter(v => v.allTally && v.count > 1);
+        if (perfectTallyItems.length > 0) {
+          insights.push({ tag: 'tally', text: `<span class="num">${perfectTallyItems.length}</span> item(s) matched perfectly in every store they appear in — e.g. <span class="item-name">${perfectTallyItems[0].name}</span>.` });
+        }
+
+        const paddingTemplates = [
+          { tag: 'info', text: `Third Eye is monitoring <span class="num">${storeKeys.length}</span> stores with <span class="num">${records.length}</span> records for <b>${state.currentMonth}</b>.` },
+          { tag: 'store', text: `Data refreshed at <span class="num">${new Date().toLocaleTimeString()}</span>. Next auto-refresh in 60s.` },
+          { tag: 'info', text: `Tip: click the floating eye anytime to open or close this insight panel.` },
+          { tag: 'tally', text: `Overall tally rate: <span class="num">${((totalTally / records.length) * 100).toFixed(1)}%</span> of entries are perfectly matched.` },
+          { tag: 'waste', text: `Overall waste per record: <span class="num-waste">${(totalWaste / records.length).toFixed(2)}</span> units on average.` }
+        ];
+        let pi = 0;
+        while (insights.length < 20 && pi < paddingTemplates.length) {
+          insights.push(paddingTemplates[pi++]);
+        }
+
+        return insights;
+      }
+
+      function renderInsight(index) {
+        const insights = state.insights;
+        if (!insights.length) {
+          popupBody.innerHTML = '<div style="color:#9aaba2;font-style:italic;">No insights yet — loading data…</div>';
+          return;
+        }
+        const idx = index % insights.length;
+        state.currentInsight = idx;
+        const ins = insights[idx];
+        const tagClass = 'tag-' + (ins.tag || 'info');
+        const tagLabel = ins.tag ? ins.tag.charAt(0).toUpperCase() + ins.tag.slice(1) : 'Info';
+        popupBody.innerHTML = `
+          <div class="insight-line">
+            <span class="tag ${tagClass}">${tagLabel}</span>
+            <span>${ins.text}</span>
+          </div>
+        `;
+        dotIndicator.innerHTML = insights.map((_, i) => {
+          let cls = 'dot';
+          if (i === idx) cls += ' active';
+          else if (i < idx) cls += ' visited';
+          return `<span class="${cls}"></span>`;
+        }).join('');
+        insightCounter.textContent = `${idx + 1} / ${insights.length}`;
+      }
+
+      let rotateTimer = null;
+      function startRotation() {
+        if (rotateTimer) clearInterval(rotateTimer);
+        rotateTimer = setInterval(() => {
+          if (!state.insights.length) return;
+          const next = (state.currentInsight + 1) % state.insights.length;
+          renderInsight(next);
+        }, 5000);
+      }
+
+      async function loadAllStores() {
+        if (state.loading) return;
+        state.loading = true;
+        state.allRecords = [];
+        state.stores = {};
+
+        state.currentMonth = getCurrentMonthName();
+        state.currentMonthKey = getCurrentMonthKey();
+        const subtitle = document.getElementById('popupSubtitle');
+        if (subtitle) subtitle.textContent = `· ${state.currentMonth}`;
+
+        const keys = Object.keys(STORES);
+        keys.forEach(k => { state.stores[k] = { loaded: false, error: null, records: [], items: [] }; });
+        popupBody.innerHTML = `<div style="color:#9aaba2;font-style:italic;">Fetching ${state.currentMonth} data from ${keys.length} stores…</div>`;
+
+        const results = await Promise.all(keys.map(async key => {
+          const res = await fetchStoreCurrentMonth(key);
+          return { key, ...res };
+        }));
+
+        results.forEach(({ key, items, records, error }) => {
+          if (error) {
+            state.stores[key] = { loaded: false, error, records: [], items: [] };
+          } else {
+            state.stores[key] = { loaded: true, error: null, records, items };
+            state.allRecords.push(...records);
+          }
+        });
+
+        state.lastUpdated = new Date();
+        state.loading = false;
+
+        state.insights = buildInsights();
+        state.currentInsight = 0;
+        renderInsight(0);
+
+        if (!state.popupOpen) {
+          setTimeout(() => {
+            state.popupOpen = true;
+            popup.classList.add('active');
+            renderInsight(0);
+          }, 800);
+        }
+
+        startRotation();
+      }
+
+      function togglePopup() {
+        state.popupOpen = !state.popupOpen;
+        popup.classList.toggle('active', state.popupOpen);
+        if (state.popupOpen && state.insights.length) renderInsight(state.currentInsight);
+      }
+      function closePopup() {
+        state.popupOpen = false;
+        popup.classList.remove('active');
+      }
+
+      document.addEventListener('mousemove', (e) => {
+        const pupil = document.getElementById('eyePupil');
+        if (!pupil) return;
+        const rect = eyeFloat.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const dx = (e.clientX - cx) / 30;
+        const dy = (e.clientY - cy) / 30;
+        const offX = Math.max(-6, Math.min(6, dx));
+        const offY = Math.max(-6, Math.min(6, dy));
+        pupil.style.transform = `translate(calc(-50% + ${offX}px), calc(-50% + ${offY}px))`;
+      });
+
+      eyeFloat.addEventListener('click', togglePopup);
+      closeBtn.addEventListener('click', closePopup);
+
+      // Style tweaks for the insight text classes inside popup
+      const style = document.createElement('style');
+      style.textContent = `
+        .third-eye-popup .num { color: #53df91; font-weight: 700; }
+        .third-eye-popup .num-waste { color: #f5c96a; font-weight: 700; }
+        .third-eye-popup .num-red { color: #ff7777; font-weight: 700; }
+        .third-eye-popup .store-name { color: #c9a0ff; font-weight: 600; }
+        .third-eye-popup .item-name { color: #53a5df; font-weight: 600; }
+      `;
+      document.head.appendChild(style);
+
+      setTimeout(loadAllStores, 600);
+      setInterval(loadAllStores, 60000);
+
+    })();
   </script>
+<!-- ============================================================
+     THIRD EYE — Store Inventory AI (with Voice Narration)
+     Paste this entire block right before </body>
+     ============================================================ -->
+<script>
+(function() {
+  "use strict";
+
+  /* ============================================================
+     STORE ENDPOINTS
+     ============================================================ */
+  const STORES = {
+    "west walk":  "https://script.google.com/macros/s/AKfycbztbc2rtuc-xp7zQSDyeDpcMOeOFxmhdadm3seMB46LQOrNqAAKU1EZb5j3JLuR5GVA3A/exec",
+    "iconic":     "https://script.google.com/macros/s/AKfycbxOPBHJlmk_LeDVLv-OzaEU9_DK1V0Xyv9ru069ZFtqET_Qvr0o9-co4nzSBpFlEmt9Hg/exec",
+    "gate mall":  "https://script.google.com/macros/s/AKfycbz8194pepiIjOKrr_V1HIizNHmjbQ6kuAZrPsKGNcNlHdaQ5CF5PlecoMTCL_BM1HnU6A/exec",
+    "bani hajir": "https://script.google.com/macros/s/AKfycbymQ6JIuEMTOThFTQnFtCcNlkhxS7taM9pF6gUpKsu5cQCEJ1qjs7VT5waCBXAUHP6P/exec",
+    "al mashaf":  "https://script.google.com/macros/s/AKfycby-Y2arnltnU-iFKVO-AuJn0YqbQPLgJ2HyJrx3EWDjrQUl8Nu8DpiHJ7hhVZ217ETuzA/exec"
+  };
+
+  const STORE_LABELS = {
+    "west walk": "West Walk", "iconic": "Iconic", "gate mall": "Gate Mall",
+    "bani hajir": "Bani Hajir", "al mashaf": "Al Mashaf"
+  };
+
+  /* ============================================================
+     CURRENT MONTH HELPERS
+     ============================================================ */
+  function getCurrentMonthName() {
+    const d = new Date();
+    return d.toLocaleString('en-US', { month: 'long', year: 'numeric' });
+  }
+  function getCurrentMonthKey() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+  }
+
+  /* ============================================================
+     STATE
+     ============================================================ */
+  const state = {
+    stores: {},
+    allRecords: [],
+    insights: [],
+    currentInsight: 0,
+    popupOpen: false,
+    loading: false,
+    lastUpdated: null,
+    currentMonth: getCurrentMonthName(),
+    currentMonthKey: getCurrentMonthKey(),
+    voiceEnabled: true,
+    voiceRate: 1.05,
+    voicePitch: 0.95,
+    isSpeaking: false
+  };
+
+  const $ = id => document.getElementById(id);
+  const popup = $('thirdEyePopup');
+  const popupBody = $('popupBody');
+  const eyeFloat = $('eyeFloat');
+  const closeBtn = $('closePopupBtn');
+  const dotIndicator = $('dotIndicator');
+  const insightCounter = $('insightCounter');
+  const voiceToggleBtn = $('voiceToggleBtn');
+  const voiceIcon = $('voiceIcon');
+
+  /* ============================================================
+     VOICE ENGINE
+     ============================================================ */
+  const synth = window.speechSynthesis;
+  let preferredVoice = null;
+
+  function pickVoice() {
+    if (!synth) return null;
+    const voices = synth.getVoices();
+    if (!voices.length) return null;
+    const priorities = [
+      /Google UK English Female/i,
+      /Google US English/i,
+      /Microsoft Aria/i,
+      /Microsoft Jenny/i,
+      /Samantha/i,
+      /en-GB/i,
+      /en-US/i,
+      /en/i
+    ];
+    for (const pattern of priorities) {
+      const v = voices.find(v => pattern.test(v.name) || pattern.test(v.lang));
+      if (v) return v;
+    }
+    return voices[0];
+  }
+
+  function initVoices() {
+    if (!synth) return;
+    preferredVoice = pickVoice();
+    if (!preferredVoice) {
+      synth.onvoiceschanged = () => { preferredVoice = pickVoice(); };
+    }
+  }
+  initVoices();
+
+  function textForSpeech(html) {
+    let t = String(html)
+      .replace(/<br\s*\/?>/gi, '. ')
+      .replace(/<\/?[^>]+>/g, ' ')
+      .replace(/&nbsp;/g, ' ')
+      .replace(/&amp;/g, '&')
+      .replace(/&lt;/g, '<')
+      .replace(/&gt;/g, '>')
+      .replace(/\s+/g, ' ')
+      .trim();
+    t = t.replace(/([.!?])\s*/g, '$1 ');
+    return t;
+  }
+
+  function stopSpeaking() {
+    if (!synth) return;
+    synth.cancel();
+    state.isSpeaking = false;
+    if (voiceToggleBtn) voiceToggleBtn.classList.remove('speaking');
+  }
+
+  function speak(text, onEnd) {
+    if (!synth || !state.voiceEnabled || !text) {
+      if (onEnd) onEnd();
+      return;
+    }
+    synth.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.rate = state.voiceRate;
+    utter.pitch = state.voicePitch;
+    utter.volume = 1;
+    utter.lang = 'en-US';
+    if (preferredVoice) utter.voice = preferredVoice;
+    utter.onstart = () => {
+      state.isSpeaking = true;
+      if (voiceToggleBtn) voiceToggleBtn.classList.add('speaking');
+    };
+    utter.onend = () => {
+      state.isSpeaking = false;
+      if (voiceToggleBtn) voiceToggleBtn.classList.remove('speaking');
+      if (onEnd) onEnd();
+    };
+    utter.onerror = (e) => {
+      if (e.error !== 'interrupted' && e.error !== 'canceled') {
+        console.warn('[ThirdEye voice]', e.error);
+      }
+      state.isSpeaking = false;
+      if (voiceToggleBtn) voiceToggleBtn.classList.remove('speaking');
+      if (onEnd) onEnd();
+    };
+    synth.speak(utter);
+  }
+
+  function updateVoiceButton() {
+    if (!voiceToggleBtn) return;
+    if (!state.voiceEnabled) {
+      voiceToggleBtn.classList.add('muted');
+      voiceToggleBtn.title = 'Voice off — click to enable';
+      if (voiceIcon) voiceIcon.className = 'bi bi-volume-mute-fill';
+    } else {
+      voiceToggleBtn.classList.remove('muted');
+      voiceToggleBtn.title = 'Voice on — click to mute';
+      if (voiceIcon) voiceIcon.className = 'bi bi-volume-up-fill';
+    }
+  }
+
+  if (voiceToggleBtn) {
+    updateVoiceButton();
+    voiceToggleBtn.addEventListener('click', () => {
+      state.voiceEnabled = !state.voiceEnabled;
+      updateVoiceButton();
+      if (!state.voiceEnabled) {
+        stopSpeaking();
+      } else if (state.popupOpen && state.insights.length) {
+        speak(textForSpeech(state.insights[state.currentInsight].text));
+      }
+    });
+  }
+
+  /* ============================================================
+     JSONP + NORMALISE
+     ============================================================ */
+  function jsonp(url, action, extra = {}, timeout = 15000) {
+    return new Promise((resolve, reject) => {
+      const cb = 'te_' + Date.now() + '_' + Math.random().toString(36).slice(2);
+      const script = document.createElement('script');
+      let timer = setTimeout(() => { cleanup(); reject(new Error('Timeout')); }, timeout);
+      function cleanup() {
+        clearTimeout(timer);
+        try { delete window[cb]; } catch (e) {}
+        script.remove();
+      }
+      window[cb] = (data) => { cleanup(); resolve(data); };
+      script.onerror = () => { cleanup(); reject(new Error('Script error')); };
+      const params = { action, callback: cb, ...extra };
+      const q = new URLSearchParams(params).toString();
+      script.src = url + '?' + q;
+      document.head.appendChild(script);
+    });
+  }
+
+  function normaliseRecord(r, sheetName, storeKey) {
+    const num = v => { if (v === null || v === undefined || v === '') return null; const n = Number(v); return isFinite(n) ? n : null; };
+    const dateRaw = r.date || r.Date || r.inventoryDate || '';
+    let date = '';
+    if (typeof dateRaw === 'string') {
+      const m = dateRaw.match(/^(\d{4}-\d{2}-\d{2})/);
+      if (m) date = m[1];
+    }
+    const code = String(r.itemCode || r.code || '').trim();
+    const name = String(r.itemName || r.name || '').trim();
+    const opening = num(r.opening) ?? 0;
+    const receiving = num(r.receiving) ?? 0;
+    const transferIn = num(r.transferIn) ?? 0;
+    const transferOut = num(r.transferOut) ?? 0;
+    const waste = num(r.waste) ?? 0;
+    const sold = num(r.sold) ?? 0;
+    const closing = num(r.closing) ?? (opening + receiving + transferIn - transferOut - waste - sold);
+    const physical = num(r.physicalCount ?? r.physical ?? r.actual);
+    const variance = num(r.variance) ?? (physical === null ? null : physical - closing);
+    return {
+      store: storeKey, storeLabel: STORE_LABELS[storeKey] || storeKey,
+      sheet: sheetName, date, code, name,
+      opening, receiving, transferIn, transferOut, waste, sold,
+      closing, physical, variance
+    };
+  }
+
+  async function fetchStoreCurrentMonth(storeKey) {
+    const url = STORES[storeKey];
+    if (!url) return { items: [], records: [], error: 'No URL' };
+    try {
+      const itemsResp = await jsonp(url, 'items');
+      if (itemsResp?.success === false) throw new Error(itemsResp.error || 'Items error');
+      const items = Array.isArray(itemsResp) ? itemsResp
+        : (itemsResp?.items || itemsResp?.data || []);
+      const normalisedItems = items.map(it => ({
+        code: String(it.code || it.itemCode || '').trim(),
+        name: String(it.name || it.itemName || '').trim()
+      })).filter(i => i.code || i.name);
+
+      const monthSheet = state.currentMonth;
+      let records = [];
+      try {
+        const recResp = await jsonp(url, 'records', { sheetName: monthSheet });
+        if (recResp?.success !== false) {
+          const list = Array.isArray(recResp) ? recResp
+            : (recResp?.records || recResp?.data || []);
+          for (const r of list) records.push(normaliseRecord(r, monthSheet, storeKey));
+        }
+      } catch (e) {
+        try {
+          const recResp2 = await jsonp(url, 'records', { sheetName: 'Daily Inventory' });
+          if (recResp2?.success !== false) {
+            const list2 = Array.isArray(recResp2) ? recResp2
+              : (recResp2?.records || recResp2?.data || []);
+            for (const r of list2) records.push(normaliseRecord(r, 'Daily Inventory', storeKey));
+          }
+        } catch (e2) {}
+      }
+      return { items: normalisedItems, records, error: null };
+    } catch (err) {
+      return { items: [], records: [], error: err.message };
+    }
+  }
+
+  /* ============================================================
+     INSIGHT BUILDER (20+ insights)
+     ============================================================ */
+  function buildInsights() {
+    const insights = [];
+    const monthKey = state.currentMonthKey;
+    const records = state.allRecords.filter(r => r.date && r.code && r.date.startsWith(monthKey));
+
+    if (!records.length) {
+      insights.push({ tag: 'info', text: `No records found for <b>${state.currentMonth}</b>. The month may have no entries yet.` });
+      return insights;
+    }
+
+    const byStore = {};
+    records.forEach(r => {
+      if (!byStore[r.store]) byStore[r.store] = {
+        tally: 0, waste: 0, sold: 0, shortages: 0, excess: 0,
+        items: new Set(), topSold: {}, topWaste: {}, dayCount: 0,
+        dates: new Set(), totalVariance: 0
+      };
+      const s = byStore[r.store];
+      s.items.add(r.code); s.dates.add(r.date);
+      if (r.variance !== null) {
+        if (Math.abs(r.variance) < 0.0001) s.tally++;
+        else if (r.variance < -0.0001) s.shortages++;
+        else s.excess++;
+        s.totalVariance += r.variance;
+      }
+      s.waste += r.waste; s.sold += r.sold;
+      if (!s.topSold[r.code] || r.sold > s.topSold[r.code].sold) s.topSold[r.code] = { sold: r.sold, name: r.name };
+      if (!s.topWaste[r.code] || r.waste > s.topWaste[r.code].waste) s.topWaste[r.code] = { waste: r.waste, name: r.name };
+    });
+    Object.values(byStore).forEach(s => { s.dayCount = s.dates.size; });
+
+    const storeKeys = Object.keys(byStore);
+    const totalTally = storeKeys.reduce((a, k) => a + byStore[k].tally, 0);
+    const totalWaste = storeKeys.reduce((a, k) => a + byStore[k].waste, 0);
+    const totalSold = storeKeys.reduce((a, k) => a + byStore[k].sold, 0);
+
+    insights.push({ tag: 'info',
+      text: `<b>${state.currentMonth}</b> overview: <span class="num">${records.length}</span> records across <span class="num">${storeKeys.length}</span> stores · <span class="num">${totalTally}</span> tally · <span class="num-waste">${totalWaste.toFixed(1)}</span> waste · <span class="num">${totalSold.toFixed(1)}</span> sold.` });
+
+    let bestTally = null, bestTallyVal = -1;
+    storeKeys.forEach(k => { if (byStore[k].tally > bestTallyVal) { bestTallyVal = byStore[k].tally; bestTally = k; } });
+    if (bestTally && bestTallyVal > 0) insights.push({ tag: 'tally', text: `<span class="store-name">${STORE_LABELS[bestTally]}</span> leads the month with <span class="num">${bestTallyVal}</span> matched variances.` });
+
+    let worstWaste = null, worstWasteVal = -1;
+    storeKeys.forEach(k => { if (byStore[k].waste > worstWasteVal) { worstWasteVal = byStore[k].waste; worstWaste = k; } });
+    if (worstWaste && worstWasteVal > 0) insights.push({ tag: 'waste', text: `<span class="store-name">${STORE_LABELS[worstWaste]}</span> has the highest total waste: <span class="num-waste">${worstWasteVal.toFixed(1)}</span> units.` });
+
+    let mostShort = null, mostShortVal = -1;
+    storeKeys.forEach(k => { if (byStore[k].shortages > mostShortVal) { mostShortVal = byStore[k].shortages; mostShort = k; } });
+    if (mostShort && mostShortVal > 0) insights.push({ tag: 'short', text: `<span class="store-name">${STORE_LABELS[mostShort]}</span> recorded the most shortages: <span class="num-red">${mostShortVal}</span> items.` });
+
+    let mostExcess = null, mostExcessVal = -1;
+    storeKeys.forEach(k => { if (byStore[k].excess > mostExcessVal) { mostExcessVal = byStore[k].excess; mostExcess = k; } });
+    if (mostExcess && mostExcessVal > 0) insights.push({ tag: 'excess', text: `<span class="store-name">${STORE_LABELS[mostExcess]}</span> has the most excess-stock items: <span class="num-waste">${mostExcessVal}</span>.` });
+
+    storeKeys.forEach(k => {
+      const s = byStore[k];
+      let topItem = null, topSold = 0;
+      for (const [code, v] of Object.entries(s.topSold)) if (v.sold > topSold) { topSold = v.sold; topItem = { code, ...v }; }
+      if (topItem && topSold > 0) insights.push({ tag: 'sell', text: `<span class="store-name">${STORE_LABELS[k]}</span> fast mover: <span class="item-name">${topItem.name || topItem.code}</span> sold <span class="num">${topSold.toFixed(1)}</span> units.` });
+    });
+
+    storeKeys.forEach(k => {
+      const s = byStore[k];
+      let topItem = null, topWasteVal = 0;
+      for (const [code, v] of Object.entries(s.topWaste)) if (v.waste > topWasteVal) { topWasteVal = v.waste; topItem = { code, ...v }; }
+      if (topItem && topWasteVal > 0) insights.push({ tag: 'waste', text: `<span class="store-name">${STORE_LABELS[k]}</span> top waste item: <span class="item-name">${topItem.name || topItem.code}</span> — <span class="num-waste">${topWasteVal.toFixed(1)}</span> units.` });
+    });
+
+    storeKeys.forEach(k => {
+      const s = byStore[k];
+      let topSoldItem = null, topSoldVal = 0;
+      for (const [code, v] of Object.entries(s.topSold)) if (v.sold > topSoldVal) { topSoldVal = v.sold; topSoldItem = { code, ...v }; }
+      let topWasteItem = null, topWasteVal = 0;
+      for (const [code, v] of Object.entries(s.topWaste)) if (v.waste > topWasteVal) { topWasteVal = v.waste; topWasteItem = { code, ...v }; }
+      if (topSoldItem && topWasteItem && topSoldItem.code === topWasteItem.code && topSoldVal > 0 && topWasteVal > 0) {
+        insights.push({ tag: 'sell', text: `<span class="store-name">${STORE_LABELS[k]}</span> alert: <span class="item-name">${topSoldItem.name || topSoldItem.code}</span> is both high-selling (<span class="num">${topSoldVal.toFixed(1)}</span>) and high-waste (<span class="num-waste">${topWasteVal.toFixed(1)}</span>).` });
+      }
+    });
+
+    let mostItems = null, mostItemsVal = 0;
+    storeKeys.forEach(k => { if (byStore[k].items.size > mostItemsVal) { mostItemsVal = byStore[k].items.size; mostItems = k; } });
+    if (mostItems) insights.push({ tag: 'store', text: `<span class="store-name">${STORE_LABELS[mostItems]}</span> tracks the most SKUs: <span class="num">${mostItemsVal}</span> distinct items.` });
+
+    let mostDays = null, mostDaysVal = 0;
+    storeKeys.forEach(k => { if (byStore[k].dayCount > mostDaysVal) { mostDaysVal = byStore[k].dayCount; mostDays = k; } });
+    if (mostDays) insights.push({ tag: 'store', text: `<span class="store-name">${STORE_LABELS[mostDays]}</span> has the most active days: <span class="num">${mostDaysVal}</span> date(s).` });
+
+    const wasteSorted = storeKeys.slice().sort((a, b) => byStore[b].waste - byStore[a].waste);
+    if (wasteSorted.length > 1) {
+      const top3 = wasteSorted.slice(0, 3).map(k => `<span class="store-name">${STORE_LABELS[k]}</span> (<span class="num-waste">${byStore[k].waste.toFixed(1)}</span>)`).join(' · ');
+      insights.push({ tag: 'waste', text: `Waste leaderboard: ${top3}.` });
+    }
+
+    const soldSorted = storeKeys.slice().sort((a, b) => byStore[b].sold - byStore[a].sold);
+    if (soldSorted.length > 1) {
+      const top3 = soldSorted.slice(0, 3).map(k => `<span class="store-name">${STORE_LABELS[k]}</span> (<span class="num">${byStore[k].sold.toFixed(1)}</span>)`).join(' · ');
+      insights.push({ tag: 'sell', text: `Sales leaderboard: ${top3}.` });
+    }
+
+    const tallySorted = storeKeys.slice().sort((a, b) => byStore[b].tally - byStore[a].tally);
+    if (tallySorted.length > 1) {
+      const top3 = tallySorted.slice(0, 3).map(k => `<span class="store-name">${STORE_LABELS[k]}</span> (<span class="num">${byStore[k].tally}</span>)`).join(' · ');
+      insights.push({ tag: 'tally', text: `Tally leaderboard: ${top3}.` });
+    }
+
+    storeKeys.forEach(k => {
+      const s = byStore[k];
+      if (s.sold > 0 && s.waste > 0) {
+        const ratio = (s.waste / s.sold) * 100;
+        if (ratio > 10) insights.push({ tag: 'waste', text: `<span class="store-name">${STORE_LABELS[k]}</span> waste ratio is high: <span class="num-waste">${ratio.toFixed(1)}%</span> of units sold were wasted.` });
+      }
+    });
+
+    const itemStoreCount = {};
+    records.forEach(r => {
+      if (!itemStoreCount[r.code]) itemStoreCount[r.code] = { name: r.name, stores: new Set() };
+      itemStoreCount[r.code].stores.add(r.store);
+    });
+    const universal = Object.entries(itemStoreCount).filter(([_, v]) => v.stores.size === storeKeys.length);
+    if (universal.length > 0) {
+      const top = universal.slice(0, 2).map(([code, v]) => `<span class="item-name">${v.name || code}</span>`).join(', ');
+      insights.push({ tag: 'store', text: `<span class="num">${universal.length}</span> item(s) appear in all ${storeKeys.length} stores — e.g. ${top}.` });
+    }
+
+    const worstVar = records.filter(r => r.variance !== null).sort((a, b) => Math.abs(b.variance) - Math.abs(a.variance))[0];
+    if (worstVar && Math.abs(worstVar.variance) > 0.0001) {
+      const direction = worstVar.variance < 0 ? 'shortage' : 'excess';
+      const cls = worstVar.variance < 0 ? 'num-red' : 'num-waste';
+      insights.push({ tag: worstVar.variance < 0 ? 'short' : 'excess', text: `Largest single ${direction}: <span class="store-name">${worstVar.storeLabel}</span> · <span class="item-name">${worstVar.name || worstVar.code}</span> on ${worstVar.date} → <span class="${cls}">${worstVar.variance > 0 ? '+' : ''}${worstVar.variance.toFixed(1)}</span>.` });
+    }
+
+    let mostWasteItemsStore = null, mostWasteItemsVal = 0;
+    storeKeys.forEach(k => {
+      const cnt = Object.values(byStore[k].topWaste).filter(v => v.waste > 0).length;
+      if (cnt > mostWasteItemsVal) { mostWasteItemsVal = cnt; mostWasteItemsStore = k; }
+    });
+    if (mostWasteItemsStore && mostWasteItemsVal > 0) insights.push({ tag: 'waste', text: `<span class="store-name">${STORE_LABELS[mostWasteItemsStore]}</span> has <span class="num-waste">${mostWasteItemsVal}</span> distinct items with waste.` });
+
+    storeKeys.forEach(k => {
+      if (byStore[k].waste === 0 && byStore[k].items.size > 0) insights.push({ tag: 'tally', text: `<span class="store-name">${STORE_LABELS[k]}</span> recorded <span class="num">zero waste</span> — excellent control.` });
+    });
+
+    storeKeys.forEach(k => {
+      const s = byStore[k];
+      const counted = s.tally + s.shortages + s.excess;
+      if (counted > 0) {
+        const avg = s.totalVariance / counted;
+        if (Math.abs(avg) > 0.5) {
+          const dir = avg > 0 ? 'excess' : 'shortage';
+          const cls = avg > 0 ? 'num-waste' : 'num-red';
+          insights.push({ tag: avg > 0 ? 'excess' : 'short', text: `<span class="store-name">${STORE_LABELS[k]}</span> average variance: <span class="${cls}">${avg > 0 ? '+' : ''}${avg.toFixed(2)}</span> (${dir}).` });
+        }
+      }
+    });
+
+    const itemVars = {};
+    records.forEach(r => {
+      if (r.variance === null) return;
+      if (!itemVars[r.code]) itemVars[r.code] = { name: r.name, vars: [] };
+      itemVars[r.code].vars.push(r.variance);
+    });
+    let volatile = null, volatileRange = 0;
+    for (const [code, v] of Object.entries(itemVars)) {
+      if (v.vars.length < 2) continue;
+      const range = Math.max(...v.vars) - Math.min(...v.vars);
+      if (range > volatileRange) { volatileRange = range; volatile = { code, name: v.name, range }; }
+    }
+    if (volatile && volatileRange > 1) insights.push({ tag: 'info', text: `Most volatile item: <span class="item-name">${volatile.name || volatile.code}</span> — variance range of <span class="num-waste">${volatileRange.toFixed(1)}</span> units.` });
+
+    let mostVolatileStore = null, mostVolatileVal = 0;
+    storeKeys.forEach(k => {
+      const total = byStore[k].shortages + byStore[k].excess;
+      if (total > mostVolatileVal) { mostVolatileVal = total; mostVolatileStore = k; }
+    });
+    if (mostVolatileStore && mostVolatileVal > 0) insights.push({ tag: 'info', text: `<span class="store-name">${STORE_LABELS[mostVolatileStore]}</span> has the most non-tally entries: <span class="num-waste">${mostVolatileVal}</span>.` });
+
+    const itemTallyStatus = {};
+    records.forEach(r => {
+      if (r.variance === null) return;
+      if (!itemTallyStatus[r.code]) itemTallyStatus[r.code] = { name: r.name, allTally: true, count: 0 };
+      itemTallyStatus[r.code].count++;
+      if (Math.abs(r.variance) > 0.0001) itemTallyStatus[r.code].allTally = false;
+    });
+    const perfectTallyItems = Object.values(itemTallyStatus).filter(v => v.allTally && v.count > 1);
+    if (perfectTallyItems.length > 0) insights.push({ tag: 'tally', text: `<span class="num">${perfectTallyItems.length}</span> item(s) matched perfectly in every store — e.g. <span class="item-name">${perfectTallyItems[0].name}</span>.` });
+
+    const paddingTemplates = [
+      { tag: 'info', text: `Third Eye is monitoring <span class="num">${storeKeys.length}</span> stores with <span class="num">${records.length}</span> records for <b>${state.currentMonth}</b>.` },
+      { tag: 'store', text: `Data refreshed at <span class="num">${new Date().toLocaleTimeString()}</span>. Auto-refresh in 60s.` },
+      { tag: 'info', text: `Click the floating eye anytime to open or close the panel. Voice narration is on.` },
+      { tag: 'tally', text: `Overall tally rate: <span class="num">${((totalTally / records.length) * 100).toFixed(1)}%</span> of entries matched.` },
+      { tag: 'waste', text: `Overall waste per record: <span class="num-waste">${(totalWaste / records.length).toFixed(2)}</span> units on average.` }
+    ];
+    let pi = 0;
+    while (insights.length < 20 && pi < paddingTemplates.length) insights.push(paddingTemplates[pi++]);
+
+    return insights;
+  }
+
+  /* ============================================================
+     RENDER + ROTATE
+     ============================================================ */
+  function renderInsight(index, speakIt) {
+    const insights = state.insights;
+    if (!insights.length) {
+      popupBody.innerHTML = '<div style="color:#9aaba2;font-style:italic;">No insights yet — loading data…</div>';
+      return;
+    }
+    const idx = index % insights.length;
+    state.currentInsight = idx;
+    const ins = insights[idx];
+    const tagClass = 'tag-' + (ins.tag || 'info');
+    const tagLabel = ins.tag ? ins.tag.charAt(0).toUpperCase() + ins.tag.slice(1) : 'Info';
+    popupBody.innerHTML = `
+      <div class="insight-line">
+        <span class="tag ${tagClass}">${tagLabel}</span>
+        <span>${ins.text}</span>
+      </div>
+    `;
+    dotIndicator.innerHTML = insights.map((_, i) => {
+      let cls = 'dot';
+      if (i === idx) cls += ' active';
+      else if (i < idx) cls += ' visited';
+      return `<span class="${cls}"></span>`;
+    }).join('');
+    insightCounter.textContent = `${idx + 1} / ${insights.length}`;
+
+    if (speakIt && state.voiceEnabled) {
+      const plainText = textForSpeech(ins.text);
+      if (plainText) setTimeout(() => speak(plainText), 300);
+    }
+  }
+
+  let rotateTimer = null;
+  function startRotation() {
+    if (rotateTimer) clearInterval(rotateTimer);
+    rotateTimer = setInterval(() => {
+      if (!state.insights.length) return;
+      const next = (state.currentInsight + 1) % state.insights.length;
+      renderInsight(next, true);
+    }, 5000);
+  }
+
+  async function loadAllStores() {
+    if (state.loading) return;
+    state.loading = true;
+    state.allRecords = [];
+    state.stores = {};
+
+    state.currentMonth = getCurrentMonthName();
+    state.currentMonthKey = getCurrentMonthKey();
+    const subtitle = document.getElementById('popupSubtitle');
+    if (subtitle) subtitle.textContent = `· ${state.currentMonth}`;
+
+    const keys = Object.keys(STORES);
+    keys.forEach(k => { state.stores[k] = { loaded: false, error: null, records: [], items: [] }; });
+    popupBody.innerHTML = `<div style="color:#9aaba2;font-style:italic;">Fetching ${state.currentMonth} data from ${keys.length} stores…</div>`;
+
+    const results = await Promise.all(keys.map(async key => {
+      const res = await fetchStoreCurrentMonth(key);
+      return { key, ...res };
+    }));
+
+    results.forEach(({ key, items, records, error }) => {
+      if (error) state.stores[key] = { loaded: false, error, records: [], items: [] };
+      else {
+        state.stores[key] = { loaded: true, error: null, records, items };
+        state.allRecords.push(...records);
+      }
+    });
+
+    state.lastUpdated = new Date();
+    state.loading = false;
+
+    state.insights = buildInsights();
+    state.currentInsight = 0;
+    renderInsight(0, false);
+
+    if (!state.popupOpen) {
+      setTimeout(() => {
+        state.popupOpen = true;
+        popup.classList.add('active');
+        renderInsight(0, true);
+      }, 800);
+    }
+
+    startRotation();
+  }
+
+  function togglePopup() {
+    state.popupOpen = !state.popupOpen;
+    popup.classList.toggle('active', state.popupOpen);
+    if (state.popupOpen && state.insights.length) {
+      renderInsight(state.currentInsight, true);
+    } else if (!state.popupOpen) {
+      stopSpeaking();
+    }
+  }
+  function closePopup() {
+    state.popupOpen = false;
+    popup.classList.remove('active');
+    stopSpeaking();
+  }
+
+  document.addEventListener('mousemove', (e) => {
+    const pupil = document.getElementById('eyePupil');
+    if (!pupil) return;
+    const rect = eyeFloat.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const dx = (e.clientX - cx) / 30;
+    const dy = (e.clientY - cy) / 30;
+    const offX = Math.max(-6, Math.min(6, dx));
+    const offY = Math.max(-6, Math.min(6, dy));
+    pupil.style.transform = `translate(calc(-50% + ${offX}px), calc(-50% + ${offY}px))`;
+  });
+
+  eyeFloat.addEventListener('click', togglePopup);
+  closeBtn.addEventListener('click', closePopup);
+
+  /* Inline styles for the colored text inside the popup */
+  const style = document.createElement('style');
+  style.textContent = `
+    .third-eye-popup .num { color: #53df91; font-weight: 700; }
+    .third-eye-popup .num-waste { color: #f5c96a; font-weight: 700; }
+    .third-eye-popup .num-red { color: #ff7777; font-weight: 700; }
+    .third-eye-popup .store-name { color: #c9a0ff; font-weight: 600; }
+    .third-eye-popup .item-name { color: #53a5df; font-weight: 600; }
+
+    /* Voice button */
+    .third-eye-popup .voice-btn {
+      margin-left: auto;
+      background: transparent;
+      border: 1px solid #2d4239;
+      color: #53df91;
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 15px;
+      transition: all 0.2s;
+    }
+    .third-eye-popup .voice-btn:hover {
+      border-color: #53df91;
+      background: rgba(83, 223, 145, 0.1);
+    }
+    .third-eye-popup .voice-btn.muted {
+      color: #9aaba2;
+      border-color: #2d4239;
+    }
+    .third-eye-popup .voice-btn.speaking {
+      animation: voicePulse 1s ease-in-out infinite;
+      border-color: #53df91;
+    }
+    @keyframes voicePulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(83, 223, 145, 0.6); }
+      50% { box-shadow: 0 0 0 8px rgba(83, 223, 145, 0); }
+    }
+  `;
+  document.head.appendChild(style);
+
+  setTimeout(loadAllStores, 600);
+  setInterval(loadAllStores, 60000);
+
+})();
+</script>
+<!-- ============================================================
+     THIRD EYE — Store Inventory AI (voice-synced text)
+     Paste this entire block right before </body>
+     ============================================================ -->
+<script>
+(function() {
+  "use strict";
+
+  /* ============================================================
+     STORE ENDPOINTS
+     ============================================================ */
+  const STORES = {
+    "west walk":  "https://script.google.com/macros/s/AKfycbztbc2rtuc-xp7zQSDyeDpcMOeOFxmhdadm3seMB46LQOrNqAAKU1EZb5j3JLuR5GVA3A/exec",
+    "iconic":     "https://script.google.com/macros/s/AKfycbxOPBHJlmk_LeDVLv-OzaEU9_DK1V0Xyv9ru069ZFtqET_Qvr0o9-co4nzSBpFlEmt9Hg/exec",
+    "gate mall":  "https://script.google.com/macros/s/AKfycbz8194pepiIjOKrr_V1HIizNHmjbQ6kuAZrPsKGNcNlHdaQ5CF5PlecoMTCL_BM1HnU6A/exec",
+    "bani hajir": "https://script.google.com/macros/s/AKfycbymQ6JIuEMTOThFTQnFtCcNlkhxS7taM9pF6gUpKsu5cQCEJ1qjs7VT5waCBXAUHP6P/exec",
+    "al mashaf":  "https://script.google.com/macros/s/AKfycby-Y2arnltnU-iFKVO-AuJn0YqbQPLgJ2HyJrx3EWDjrQUl8Nu8DpiHJ7hhVZ217ETuzA/exec"
+  };
+
+  const STORE_LABELS = {
+    "west walk": "West Walk", "iconic": "Iconic", "gate mall": "Gate Mall",
+    "bani hajir": "Bani Hajir", "al mashaf": "Al Mashaf"
+  };
+
+  function getCurrentMonthName() {
+    const d = new Date();
+    return d.toLocaleString('en-US', { month: 'long', year: 'numeric' });
+  }
+  function getCurrentMonthKey() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+  }
+
+  const state = {
+    stores: {},
+    allRecords: [],
+    insights: [],
+    currentInsight: 0,
+    popupOpen: false,
+    loading: false,
+    lastUpdated: null,
+    currentMonth: getCurrentMonthName(),
+    currentMonthKey: getCurrentMonthKey(),
+    voiceEnabled: true,
+    voiceRate: 1.05,
+    voicePitch: 0.95,
+    isSpeaking: false,
+    rotationPaused: false
+  };
+
+  const $ = id => document.getElementById(id);
+  const popup = $('thirdEyePopup');
+  const popupBody = $('popupBody');
+  const eyeFloat = $('eyeFloat');
+  const closeBtn = $('closePopupBtn');
+  const dotIndicator = $('dotIndicator');
+  const insightCounter = $('insightCounter');
+  const voiceToggleBtn = $('voiceToggleBtn');
+  const voiceIcon = $('voiceIcon');
+
+  /* ============================================================
+     VOICE ENGINE
+     ============================================================ */
+  const synth = window.speechSynthesis;
+  let preferredVoice = null;
+  let currentUtterance = null;
+
+  function pickVoice() {
+    if (!synth) return null;
+    const voices = synth.getVoices();
+    if (!voices.length) return null;
+    const priorities = [
+      /Google UK English Female/i,
+      /Google US English/i,
+      /Microsoft Aria/i,
+      /Microsoft Jenny/i,
+      /Samantha/i,
+      /en-GB/i,
+      /en-US/i,
+      /en/i
+    ];
+    for (const pattern of priorities) {
+      const v = voices.find(v => pattern.test(v.name) || pattern.test(v.lang));
+      if (v) return v;
+    }
+    return voices[0];
+  }
+
+  function initVoices() {
+    if (!synth) return;
+    preferredVoice = pickVoice();
+    if (!preferredVoice) {
+      synth.onvoiceschanged = () => { preferredVoice = pickVoice(); };
+    }
+  }
+  initVoices();
+
+  /**
+   * Convert insight HTML to plain spoken text.
+   * Each punctuation mark gets a little breathing room.
+   */
+  function textForSpeech(html) {
+    let t = String(html)
+      .replace(/<br\s*\/?>/gi, '. ')
+      .replace(/<\/?[^>]+>/g, ' ')
+      .replace(/&nbsp;/g, ' ')
+      .replace(/&amp;/g, '&')
+      .replace(/&lt;/g, '<')
+      .replace(/&gt;/g, '>')
+      .replace(/\s+/g, ' ')
+      .trim();
+    t = t.replace(/([.!?])\s*/g, '$1 ');
+    return t;
+  }
+
+  function stopSpeaking() {
+    if (!synth) return;
+    synth.cancel();
+    currentUtterance = null;
+    state.isSpeaking = false;
+    if (voiceToggleBtn) voiceToggleBtn.classList.remove('speaking');
+  }
+
+  /* ============================================================
+     WORD-BY-WORD SYNCED RENDERER
+     Splits the insight HTML into "words" (preserving inline
+     tags like <b>, <span class="num"> etc.) and reveals each
+     word in time with the speech synthesis boundary events.
+     ============================================================ */
+
+  /**
+   * Tokenize an insight HTML string into an array of words,
+   * preserving the HTML tags that surround each word.
+   * Each item is { word: "phrase", html: "the HTML for this word" }.
+   */
+  function tokenizeHTML(html) {
+    // Replace entities with placeholder characters so they don't break tokenization
+    const ENTITIES = {
+      '&nbsp;': '\u00A0',
+      '&amp;': '&',
+      '&lt;': '<',
+      '&gt;': '>',
+      '&quot;': '"',
+      '&#39;': "'"
+    };
+    let work = String(html);
+    Object.keys(ENTITIES).forEach(k => { work = work.split(k).join(ENTITIES[k]); });
+
+    // Walk the string, tracking the current open-tag stack
+    // so that each word inherits the correct wrappers.
+    const words = [];
+    let i = 0;
+    let openTags = [];   // [{tag, attrs, raw: "<span class=...>"}]
+    let buffer = '';      // current word being built (HTML)
+    let textBuf = '';     // plain text of current word (for speech)
+
+    function flush() {
+      if (!textBuf.trim()) { buffer = ''; textBuf = ''; return; }
+      // Close currently open tags for the rendered HTML
+      const closers = openTags.slice().reverse().map(t => t.close).join('');
+      words.push({
+        html: buffer + closers,
+        text: textBuf.trim()
+      });
+      // Reopen the tags for the next word
+      buffer = openTags.map(t => t.raw).join('');
+      textBuf = '';
+    }
+
+    while (i < work.length) {
+      const ch = work[i];
+
+      if (ch === '<') {
+        // Read the full tag
+        const end = work.indexOf('>', i);
+        if (end === -1) { buffer += work.slice(i); break; }
+        const raw = work.slice(i, end + 1);
+        const isClosing = /^<\s*\//.test(raw);
+        const tagMatch = raw.match(/^<\s*\/?\s*([a-zA-Z0-9]+)/);
+        const tagName = tagMatch ? tagMatch[1].toLowerCase() : '';
+
+        if (isClosing) {
+          // Pop the matching open tag
+          const idx = openTags.map(t => t.tag).lastIndexOf(tagName);
+          if (idx !== -1) openTags.splice(idx, 1);
+        } else {
+          const selfClosing = /\/>$/.test(raw) ||
+            ['br','hr','img','input','meta','link'].includes(tagName);
+          if (!selfClosing) {
+            openTags.push({ tag: tagName, raw, close: `</${tagName}>` });
+          }
+        }
+        // Tags themselves don't count as text, so just append to buffer
+        // (but only if we're mid-word — otherwise start the next word with it)
+        if (buffer === '' && textBuf === '') {
+          buffer = openTags.map(t => t.raw).join('');
+        }
+        i = end + 1;
+        continue;
+      }
+
+      if (/\s/.test(ch)) {
+        flush();
+        i++;
+        continue;
+      }
+
+      buffer += ch;
+      textBuf += ch;
+      i++;
+    }
+    flush();
+
+    // Drop empty tokens
+    return words.filter(w => w.text.length > 0);
+  }
+
+  /**
+   * Render a synced insight: shows each word progressively and
+   * narrates it via SpeechSynthesis. Resolves when done.
+   */
+  function renderSynced(insight, token) {
+    return new Promise((resolve) => {
+      const tokens = tokenizeHTML(insight.text);
+      const tagClass = 'tag-' + (insight.tag || 'info');
+      const tagLabel = insight.tag
+        ? insight.tag.charAt(0).toUpperCase() + insight.tag.slice(1)
+        : 'Info';
+
+      // Build the container with an empty content span
+      popupBody.innerHTML =
+        `<div class="insight-line">` +
+          `<span class="tag ${tagClass}">${tagLabel}</span>` +
+          `<span class="sync-text"></span>` +
+        `</div>`;
+
+      const syncEl = popupBody.querySelector('.sync-text');
+      // Reveal the tag immediately
+      const tagEl = popupBody.querySelector('.tag');
+      if (tagEl) tagEl.style.opacity = '1';
+
+      if (!state.voiceEnabled || !synth) {
+        // No voice: just fade in all words at a comfortable pace
+        syncEl.innerHTML = insight.text;
+        resolve();
+        return;
+      }
+
+      // Build plain text for speech
+      const plainText = tokens.map(t => t.text).join(' ');
+      if (!plainText.trim()) {
+        syncEl.innerHTML = insight.text;
+        resolve();
+        return;
+      }
+
+      const utter = new SpeechSynthesisUtterance(plainText);
+      utter.rate = state.voiceRate;
+      utter.pitch = state.voicePitch;
+      utter.volume = 1;
+      utter.lang = 'en-US';
+      if (preferredVoice) utter.voice = preferredVoice;
+
+      // Track which word index we've revealed
+      let revealed = 0;
+      const total = tokens.length;
+
+      // Reveal word 0 as soon as speech starts
+      function revealNext() {
+        if (revealed >= total) return;
+        syncEl.innerHTML = tokens
+          .slice(0, revealed + 1)
+          .map(t => t.html)
+          .join(' ');
+        // Fade in the newest word subtly
+        const lastNode = syncEl.lastElementChild || syncEl.lastChild;
+        revealed++;
+      }
+
+      utter.onstart = () => {
+        state.isSpeaking = true;
+        if (voiceToggleBtn) voiceToggleBtn.classList.add('speaking');
+        revealed = 0;
+        revealNext();
+      };
+
+      // The 'boundary' event gives us precise word indexes
+      utter.onboundary = (evt) => {
+        if (evt.name !== 'word' && evt.name !== undefined) return;
+        // The browser reports the char index of the word being spoken.
+        // Map that back to a token index by counting chars.
+        // Simpler: use evt.charIndex to count tokens spoken so far.
+        // Because the browser's tokenization differs slightly from ours,
+        // we approximate: reveal one extra word each boundary.
+        if (revealed < total) revealNext();
+      };
+
+      // Fallback: if the browser doesn't fire boundary events
+      // (Chrome sometimes doesn't for short strings), reveal
+      // remaining words on a timer so the text keeps moving.
+      let boundaryCount = 0;
+      let fallbackTimer = null;
+      function startFallback() {
+        fallbackTimer = setInterval(() => {
+          if (revealed >= total || !state.isSpeaking) {
+            clearInterval(fallbackTimer);
+            return;
+          }
+          revealNext();
+        }, 260);
+      }
+
+      utter.onend = () => {
+        state.isSpeaking = false;
+        if (voiceToggleBtn) voiceToggleBtn.classList.remove('speaking');
+        if (fallbackTimer) clearInterval(fallbackTimer);
+        // Ensure ALL text is visible when speech finishes
+        syncEl.innerHTML = insight.text;
+        resolve();
+      };
+
+      utter.onerror = (e) => {
+        if (e.error !== 'interrupted' && e.error !== 'canceled') {
+          console.warn('[ThirdEye voice]', e.error);
+        }
+        state.isSpeaking = false;
+        if (voiceToggleBtn) voiceToggleBtn.classList.remove('speaking');
+        if (fallbackTimer) clearInterval(fallbackTimer);
+        syncEl.innerHTML = insight.text;
+        resolve();
+      };
+
+      // Start speech
+      currentUtterance = utter;
+      synth.cancel();          // Stop any previous
+      synth.speak(utter);
+
+      // Give the browser a moment to fire onstart before fallback
+      setTimeout(() => {
+        if (state.isSpeaking && boundaryCount === 0) startFallback();
+      }, 400);
+    });
+  }
+
+  /* ============================================================
+     VOICE TOGGLE
+     ============================================================ */
+  function updateVoiceButton() {
+    if (!voiceToggleBtn) return;
+    if (!state.voiceEnabled) {
+      voiceToggleBtn.classList.add('muted');
+      voiceToggleBtn.title = 'Voice off — click to enable';
+      if (voiceIcon) voiceIcon.className = 'bi bi-volume-mute-fill';
+    } else {
+      voiceToggleBtn.classList.remove('muted');
+      voiceToggleBtn.title = 'Voice on — click to mute';
+      if (voiceIcon) voiceIcon.className = 'bi bi-volume-up-fill';
+    }
+  }
+
+  if (voiceToggleBtn) {
+    updateVoiceButton();
+    voiceToggleBtn.addEventListener('click', () => {
+      state.voiceEnabled = !state.voiceEnabled;
+      updateVoiceButton();
+      if (!state.voiceEnabled) {
+        stopSpeaking();
+        // Reveal full text instantly
+        if (state.insights.length && popupBody.querySelector('.sync-text')) {
+          popupBody.querySelector('.sync-text').innerHTML = state.insights[state.currentInsight].text;
+        }
+      } else if (state.popupOpen && state.insights.length) {
+        // Re-speak the current insight from the start
+        speakInsight(state.currentInsight);
+      }
+    });
+  }
+
+  /* ============================================================
+     JSONP + NORMALISE
+     ============================================================ */
+  function jsonp(url, action, extra = {}, timeout = 15000) {
+    return new Promise((resolve, reject) => {
+      const cb = 'te_' + Date.now() + '_' + Math.random().toString(36).slice(2);
+      const script = document.createElement('script');
+      let timer = setTimeout(() => { cleanup(); reject(new Error('Timeout')); }, timeout);
+      function cleanup() {
+        clearTimeout(timer);
+        try { delete window[cb]; } catch (e) {}
+        script.remove();
+      }
+      window[cb] = (data) => { cleanup(); resolve(data); };
+      script.onerror = () => { cleanup(); reject(new Error('Script error')); };
+      const params = { action, callback: cb, ...extra };
+      const q = new URLSearchParams(params).toString();
+      script.src = url + '?' + q;
+      document.head.appendChild(script);
+    });
+  }
+
+  function normaliseRecord(r, sheetName, storeKey) {
+    const num = v => { if (v === null || v === undefined || v === '') return null; const n = Number(v); return isFinite(n) ? n : null; };
+    const dateRaw = r.date || r.Date || r.inventoryDate || '';
+    let date = '';
+    if (typeof dateRaw === 'string') {
+      const m = dateRaw.match(/^(\d{4}-\d{2}-\d{2})/);
+      if (m) date = m[1];
+    }
+    const code = String(r.itemCode || r.code || '').trim();
+    const name = String(r.itemName || r.name || '').trim();
+    const opening = num(r.opening) ?? 0;
+    const receiving = num(r.receiving) ?? 0;
+    const transferIn = num(r.transferIn) ?? 0;
+    const transferOut = num(r.transferOut) ?? 0;
+    const waste = num(r.waste) ?? 0;
+    const sold = num(r.sold) ?? 0;
+    const closing = num(r.closing) ?? (opening + receiving + transferIn - transferOut - waste - sold);
+    const physical = num(r.physicalCount ?? r.physical ?? r.actual);
+    const variance = num(r.variance) ?? (physical === null ? null : physical - closing);
+    return {
+      store: storeKey, storeLabel: STORE_LABELS[storeKey] || storeKey,
+      sheet: sheetName, date, code, name,
+      opening, receiving, transferIn, transferOut, waste, sold,
+      closing, physical, variance
+    };
+  }
+
+  async function fetchStoreCurrentMonth(storeKey) {
+    const url = STORES[storeKey];
+    if (!url) return { items: [], records: [], error: 'No URL' };
+    try {
+      const itemsResp = await jsonp(url, 'items');
+      if (itemsResp?.success === false) throw new Error(itemsResp.error || 'Items error');
+      const items = Array.isArray(itemsResp) ? itemsResp
+        : (itemsResp?.items || itemsResp?.data || []);
+      const normalisedItems = items.map(it => ({
+        code: String(it.code || it.itemCode || '').trim(),
+        name: String(it.name || it.itemName || '').trim()
+      })).filter(i => i.code || i.name);
+
+      const monthSheet = state.currentMonth;
+      let records = [];
+      try {
+        const recResp = await jsonp(url, 'records', { sheetName: monthSheet });
+        if (recResp?.success !== false) {
+          const list = Array.isArray(recResp) ? recResp
+            : (recResp?.records || recResp?.data || []);
+          for (const r of list) records.push(normaliseRecord(r, monthSheet, storeKey));
+        }
+      } catch (e) {
+        try {
+          const recResp2 = await jsonp(url, 'records', { sheetName: 'Daily Inventory' });
+          if (recResp2?.success !== false) {
+            const list2 = Array.isArray(recResp2) ? recResp2
+              : (recResp2?.records || recResp2?.data || []);
+            for (const r of list2) records.push(normaliseRecord(r, 'Daily Inventory', storeKey));
+          }
+        } catch (e2) {}
+      }
+      return { items: normalisedItems, records, error: null };
+    } catch (err) {
+      return { items: [], records: [], error: err.message };
+    }
+  }
+
+  /* ============================================================
+     INSIGHT BUILDER
+     ============================================================ */
+  function buildInsights() {
+    const insights = [];
+    const monthKey = state.currentMonthKey;
+    const records = state.allRecords.filter(r => r.date && r.code && r.date.startsWith(monthKey));
+
+    if (!records.length) {
+      insights.push({ tag: 'info', text: `No records found for <b>${state.currentMonth}</b>. The month may have no entries yet.` });
+      return insights;
+    }
+
+    const byStore = {};
+    records.forEach(r => {
+      if (!byStore[r.store]) byStore[r.store] = {
+        tally: 0, waste: 0, sold: 0, shortages: 0, excess: 0,
+        items: new Set(), topSold: {}, topWaste: {}, dayCount: 0,
+        dates: new Set(), totalVariance: 0
+      };
+      const s = byStore[r.store];
+      s.items.add(r.code); s.dates.add(r.date);
+      if (r.variance !== null) {
+        if (Math.abs(r.variance) < 0.0001) s.tally++;
+        else if (r.variance < -0.0001) s.shortages++;
+        else s.excess++;
+        s.totalVariance += r.variance;
+      }
+      s.waste += r.waste; s.sold += r.sold;
+      if (!s.topSold[r.code] || r.sold > s.topSold[r.code].sold) s.topSold[r.code] = { sold: r.sold, name: r.name };
+      if (!s.topWaste[r.code] || r.waste > s.topWaste[r.code].waste) s.topWaste[r.code] = { waste: r.waste, name: r.name };
+    });
+    Object.values(byStore).forEach(s => { s.dayCount = s.dates.size; });
+
+    const storeKeys = Object.keys(byStore);
+    const totalTally = storeKeys.reduce((a, k) => a + byStore[k].tally, 0);
+    const totalWaste = storeKeys.reduce((a, k) => a + byStore[k].waste, 0);
+    const totalSold = storeKeys.reduce((a, k) => a + byStore[k].sold, 0);
+
+    insights.push({ tag: 'info',
+      text: `<b>${state.currentMonth}</b> overview: <span class="num">${records.length}</span> records across <span class="num">${storeKeys.length}</span> stores · <span class="num">${totalTally}</span> tally · <span class="num-waste">${totalWaste.toFixed(1)}</span> waste · <span class="num">${totalSold.toFixed(1)}</span> sold.` });
+
+    let bestTally = null, bestTallyVal = -1;
+    storeKeys.forEach(k => { if (byStore[k].tally > bestTallyVal) { bestTallyVal = byStore[k].tally; bestTally = k; } });
+    if (bestTally && bestTallyVal > 0) insights.push({ tag: 'tally', text: `<span class="store-name">${STORE_LABELS[bestTally]}</span> leads the month with <span class="num">${bestTallyVal}</span> matched variances.` });
+
+    let worstWaste = null, worstWasteVal = -1;
+    storeKeys.forEach(k => { if (byStore[k].waste > worstWasteVal) { worstWasteVal = byStore[k].waste; worstWaste = k; } });
+    if (worstWaste && worstWasteVal > 0) insights.push({ tag: 'waste', text: `<span class="store-name">${STORE_LABELS[worstWaste]}</span> has the highest total waste: <span class="num-waste">${worstWasteVal.toFixed(1)}</span> units.` });
+
+    let mostShort = null, mostShortVal = -1;
+    storeKeys.forEach(k => { if (byStore[k].shortages > mostShortVal) { mostShortVal = byStore[k].shortages; mostShort = k; } });
+    if (mostShort && mostShortVal > 0) insights.push({ tag: 'short', text: `<span class="store-name">${STORE_LABELS[mostShort]}</span> recorded the most shortages: <span class="num-red">${mostShortVal}</span> items.` });
+
+    let mostExcess = null, mostExcessVal = -1;
+    storeKeys.forEach(k => { if (byStore[k].excess > mostExcessVal) { mostExcessVal = byStore[k].excess; mostExcess = k; } });
+    if (mostExcess && mostExcessVal > 0) insights.push({ tag: 'excess', text: `<span class="store-name">${STORE_LABELS[mostExcess]}</span> has the most excess-stock items: <span class="num-waste">${mostExcessVal}</span>.` });
+
+    storeKeys.forEach(k => {
+      const s = byStore[k];
+      let topItem = null, topSold = 0;
+      for (const [code, v] of Object.entries(s.topSold)) if (v.sold > topSold) { topSold = v.sold; topItem = { code, ...v }; }
+      if (topItem && topSold > 0) insights.push({ tag: 'sell', text: `<span class="store-name">${STORE_LABELS[k]}</span> fast mover: <span class="item-name">${topItem.name || topItem.code}</span> sold <span class="num">${topSold.toFixed(1)}</span> units.` });
+    });
+
+    storeKeys.forEach(k => {
+      const s = byStore[k];
+      let topItem = null, topWasteVal = 0;
+      for (const [code, v] of Object.entries(s.topWaste)) if (v.waste > topWasteVal) { topWasteVal = v.waste; topItem = { code, ...v }; }
+      if (topItem && topWasteVal > 0) insights.push({ tag: 'waste', text: `<span class="store-name">${STORE_LABELS[k]}</span> top waste item: <span class="item-name">${topItem.name || topItem.code}</span> — <span class="num-waste">${topWasteVal.toFixed(1)}</span> units.` });
+    });
+
+    storeKeys.forEach(k => {
+      const s = byStore[k];
+      let topSoldItem = null, topSoldVal = 0;
+      for (const [code, v] of Object.entries(s.topSold)) if (v.sold > topSoldVal) { topSoldVal = v.sold; topSoldItem = { code, ...v }; }
+      let topWasteItem = null, topWasteVal = 0;
+      for (const [code, v] of Object.entries(s.topWaste)) if (v.waste > topWasteVal) { topWasteVal = v.waste; topWasteItem = { code, ...v }; }
+      if (topSoldItem && topWasteItem && topSoldItem.code === topWasteItem.code && topSoldVal > 0 && topWasteVal > 0) {
+        insights.push({ tag: 'sell', text: `<span class="store-name">${STORE_LABELS[k]}</span> alert: <span class="item-name">${topSoldItem.name || topSoldItem.code}</span> is both high-selling (<span class="num">${topSoldVal.toFixed(1)}</span>) and high-waste (<span class="num-waste">${topWasteVal.toFixed(1)}</span>).` });
+      }
+    });
+
+    let mostItems = null, mostItemsVal = 0;
+    storeKeys.forEach(k => { if (byStore[k].items.size > mostItemsVal) { mostItemsVal = byStore[k].items.size; mostItems = k; } });
+    if (mostItems) insights.push({ tag: 'store', text: `<span class="store-name">${STORE_LABELS[mostItems]}</span> tracks the most SKUs: <span class="num">${mostItemsVal}</span> distinct items.` });
+
+    let mostDays = null, mostDaysVal = 0;
+    storeKeys.forEach(k => { if (byStore[k].dayCount > mostDaysVal) { mostDaysVal = byStore[k].dayCount; mostDays = k; } });
+    if (mostDays) insights.push({ tag: 'store', text: `<span class="store-name">${STORE_LABELS[mostDays]}</span> has the most active days: <span class="num">${mostDaysVal}</span> date(s).` });
+
+    const wasteSorted = storeKeys.slice().sort((a, b) => byStore[b].waste - byStore[a].waste);
+    if (wasteSorted.length > 1) {
+      const top3 = wasteSorted.slice(0, 3).map(k => `<span class="store-name">${STORE_LABELS[k]}</span> (<span class="num-waste">${byStore[k].waste.toFixed(1)}</span>)`).join(' · ');
+      insights.push({ tag: 'waste', text: `Waste leaderboard: ${top3}.` });
+    }
+
+    const soldSorted = storeKeys.slice().sort((a, b) => byStore[b].sold - byStore[a].sold);
+    if (soldSorted.length > 1) {
+      const top3 = soldSorted.slice(0, 3).map(k => `<span class="store-name">${STORE_LABELS[k]}</span> (<span class="num">${byStore[k].sold.toFixed(1)}</span>)`).join(' · ');
+      insights.push({ tag: 'sell', text: `Sales leaderboard: ${top3}.` });
+    }
+
+    const tallySorted = storeKeys.slice().sort((a, b) => byStore[b].tally - byStore[a].tally);
+    if (tallySorted.length > 1) {
+      const top3 = tallySorted.slice(0, 3).map(k => `<span class="store-name">${STORE_LABELS[k]}</span> (<span class="num">${byStore[k].tally}</span>)`).join(' · ');
+      insights.push({ tag: 'tally', text: `Tally leaderboard: ${top3}.` });
+    }
+
+    storeKeys.forEach(k => {
+      const s = byStore[k];
+      if (s.sold > 0 && s.waste > 0) {
+        const ratio = (s.waste / s.sold) * 100;
+        if (ratio > 10) insights.push({ tag: 'waste', text: `<span class="store-name">${STORE_LABELS[k]}</span> waste ratio is high: <span class="num-waste">${ratio.toFixed(1)}%</span> of units sold were wasted.` });
+      }
+    });
+
+    const itemStoreCount = {};
+    records.forEach(r => {
+      if (!itemStoreCount[r.code]) itemStoreCount[r.code] = { name: r.name, stores: new Set() };
+      itemStoreCount[r.code].stores.add(r.store);
+    });
+    const universal = Object.entries(itemStoreCount).filter(([_, v]) => v.stores.size === storeKeys.length);
+    if (universal.length > 0) {
+      const top = universal.slice(0, 2).map(([code, v]) => `<span class="item-name">${v.name || code}</span>`).join(', ');
+      insights.push({ tag: 'store', text: `<span class="num">${universal.length}</span> item(s) appear in all ${storeKeys.length} stores — e.g. ${top}.` });
+    }
+
+    const worstVar = records.filter(r => r.variance !== null).sort((a, b) => Math.abs(b.variance) - Math.abs(a.variance))[0];
+    if (worstVar && Math.abs(worstVar.variance) > 0.0001) {
+      const direction = worstVar.variance < 0 ? 'shortage' : 'excess';
+      const cls = worstVar.variance < 0 ? 'num-red' : 'num-waste';
+      insights.push({ tag: worstVar.variance < 0 ? 'short' : 'excess', text: `Largest single ${direction}: <span class="store-name">${worstVar.storeLabel}</span> · <span class="item-name">${worstVar.name || worstVar.code}</span> on ${worstVar.date} → <span class="${cls}">${worstVar.variance > 0 ? '+' : ''}${worstVar.variance.toFixed(1)}</span>.` });
+    }
+
+    let mostWasteItemsStore = null, mostWasteItemsVal = 0;
+    storeKeys.forEach(k => {
+      const cnt = Object.values(byStore[k].topWaste).filter(v => v.waste > 0).length;
+      if (cnt > mostWasteItemsVal) { mostWasteItemsVal = cnt; mostWasteItemsStore = k; }
+    });
+    if (mostWasteItemsStore && mostWasteItemsVal > 0) insights.push({ tag: 'waste', text: `<span class="store-name">${STORE_LABELS[mostWasteItemsStore]}</span> has <span class="num-waste">${mostWasteItemsVal}</span> distinct items with waste.` });
+
+    storeKeys.forEach(k => {
+      if (byStore[k].waste === 0 && byStore[k].items.size > 0) insights.push({ tag: 'tally', text: `<span class="store-name">${STORE_LABELS[k]}</span> recorded <span class="num">zero waste</span> — excellent control.` });
+    });
+
+    storeKeys.forEach(k => {
+      const s = byStore[k];
+      const counted = s.tally + s.shortages + s.excess;
+      if (counted > 0) {
+        const avg = s.totalVariance / counted;
+        if (Math.abs(avg) > 0.5) {
+          const dir = avg > 0 ? 'excess' : 'shortage';
+          const cls = avg > 0 ? 'num-waste' : 'num-red';
+          insights.push({ tag: avg > 0 ? 'excess' : 'short', text: `<span class="store-name">${STORE_LABELS[k]}</span> average variance: <span class="${cls}">${avg > 0 ? '+' : ''}${avg.toFixed(2)}</span> (${dir}).` });
+        }
+      }
+    });
+
+    const itemVars = {};
+    records.forEach(r => {
+      if (r.variance === null) return;
+      if (!itemVars[r.code]) itemVars[r.code] = { name: r.name, vars: [] };
+      itemVars[r.code].vars.push(r.variance);
+    });
+    let volatile = null, volatileRange = 0;
+    for (const [code, v] of Object.entries(itemVars)) {
+      if (v.vars.length < 2) continue;
+      const range = Math.max(...v.vars) - Math.min(...v.vars);
+      if (range > volatileRange) { volatileRange = range; volatile = { code, name: v.name, range }; }
+    }
+    if (volatile && volatileRange > 1) insights.push({ tag: 'info', text: `Most volatile item: <span class="item-name">${volatile.name || volatile.code}</span> — variance range of <span class="num-waste">${volatileRange.toFixed(1)}</span> units.` });
+
+    let mostVolatileStore = null, mostVolatileVal = 0;
+    storeKeys.forEach(k => {
+      const total = byStore[k].shortages + byStore[k].excess;
+      if (total > mostVolatileVal) { mostVolatileVal = total; mostVolatileStore = k; }
+    });
+    if (mostVolatileStore && mostVolatileVal > 0) insights.push({ tag: 'info', text: `<span class="store-name">${STORE_LABELS[mostVolatileStore]}</span> has the most non-tally entries: <span class="num-waste">${mostVolatileVal}</span>.` });
+
+    const itemTallyStatus = {};
+    records.forEach(r => {
+      if (r.variance === null) return;
+      if (!itemTallyStatus[r.code]) itemTallyStatus[r.code] = { name: r.name, allTally: true, count: 0 };
+      itemTallyStatus[r.code].count++;
+      if (Math.abs(r.variance) > 0.0001) itemTallyStatus[r.code].allTally = false;
+    });
+    const perfectTallyItems = Object.values(itemTallyStatus).filter(v => v.allTally && v.count > 1);
+    if (perfectTallyItems.length > 0) insights.push({ tag: 'tally', text: `<span class="num">${perfectTallyItems.length}</span> item(s) matched perfectly in every store — e.g. <span class="item-name">${perfectTallyItems[0].name}</span>.` });
+
+    const paddingTemplates = [
+      { tag: 'info', text: `Third Eye is monitoring <span class="num">${storeKeys.length}</span> stores with <span class="num">${records.length}</span> records for <b>${state.currentMonth}</b>.` },
+      { tag: 'store', text: `Data refreshed at <span class="num">${new Date().toLocaleTimeString()}</span>. Auto-refresh in 60s.` },
+      { tag: 'info', text: `Click the floating eye anytime to open or close the panel. Voice narration is on.` },
+      { tag: 'tally', text: `Overall tally rate: <span class="num">${((totalTally / records.length) * 100).toFixed(1)}%</span> of entries matched.` },
+      { tag: 'waste', text: `Overall waste per record: <span class="num-waste">${(totalWaste / records.length).toFixed(2)}</span> units on average.` }
+    ];
+    let pi = 0;
+    while (insights.length < 20 && pi < paddingTemplates.length) insights.push(paddingTemplates[pi++]);
+
+    return insights;
+  }
+
+  /* ============================================================
+     RENDER + ROTATE
+     ============================================================ */
+  function renderDots(index) {
+    const insights = state.insights;
+    dotIndicator.innerHTML = insights.map((_, i) => {
+      let cls = 'dot';
+      if (i === index) cls += ' active';
+      else if (i < index) cls += ' visited';
+      return `<span class="${cls}"></span>`;
+    }).join('');
+    insightCounter.textContent = `${index + 1} / ${insights.length}`;
+  }
+
+  /**
+   * Speak + display an insight with word-sync.
+   * Resolves when finished (voice or fallback animation).
+   */
+  async function speakInsight(index) {
+    const insights = state.insights;
+    if (!insights.length) return;
+    const idx = index % insights.length;
+    state.currentInsight = idx;
+    renderDots(idx);
+
+    // Pause the auto-rotation while this insight plays
+    state.rotationPaused = true;
+    await renderSynced(insights[idx]);
+    state.rotationPaused = false;
+
+    // Reset the auto-rotation timer so the next insight
+    // starts 5 s AFTER this one finishes
+    restartRotation();
+  }
+
+  let rotateTimer = null;
+  function restartRotation() {
+    if (rotateTimer) clearInterval(rotateTimer);
+    rotateTimer = setInterval(() => {
+      if (state.rotationPaused) return;
+      if (!state.insights.length) return;
+      if (state.popupOpen) speakInsight(state.currentInsight + 1);
+      else {
+        // Popup closed → just advance the pointer silently
+        state.currentInsight = (state.currentInsight + 1) % state.insights.length;
+        renderDots(state.currentInsight);
+      }
+    }, 5000);
+  }
+
+  async function loadAllStores() {
+    if (state.loading) return;
+    state.loading = true;
+    state.allRecords = [];
+    state.stores = {};
+
+    state.currentMonth = getCurrentMonthName();
+    state.currentMonthKey = getCurrentMonthKey();
+    const subtitle = document.getElementById('popupSubtitle');
+    if (subtitle) subtitle.textContent = `· ${state.currentMonth}`;
+
+    const keys = Object.keys(STORES);
+    keys.forEach(k => { state.stores[k] = { loaded: false, error: null, records: [], items: [] }; });
+    popupBody.innerHTML = `<div style="color:#9aaba2;font-style:italic;">Fetching ${state.currentMonth} data from ${keys.length} stores…</div>`;
+
+    const results = await Promise.all(keys.map(async key => {
+      const res = await fetchStoreCurrentMonth(key);
+      return { key, ...res };
+    }));
+
+    results.forEach(({ key, items, records, error }) => {
+      if (error) state.stores[key] = { loaded: false, error, records: [], items: [] };
+      else {
+        state.stores[key] = { loaded: true, error: null, records, items };
+        state.allRecords.push(...records);
+      }
+    });
+
+    state.lastUpdated = new Date();
+    state.loading = false;
+
+    state.insights = buildInsights();
+    state.currentInsight = 0;
+    renderDots(0);
+
+    if (!state.popupOpen) {
+      setTimeout(() => {
+        state.popupOpen = true;
+        popup.classList.add('active');
+        speakInsight(0);
+      }, 800);
+    } else {
+      speakInsight(state.currentInsight);
+    }
+  }
+
+  function togglePopup() {
+    state.popupOpen = !state.popupOpen;
+    popup.classList.toggle('active', state.popupOpen);
+    if (state.popupOpen && state.insights.length) {
+      speakInsight(state.currentInsight);
+    } else if (!state.popupOpen) {
+      stopSpeaking();
+    }
+  }
+  function closePopup() {
+    state.popupOpen = false;
+    popup.classList.remove('active');
+    stopSpeaking();
+  }
+
+  document.addEventListener('mousemove', (e) => {
+    const pupil = document.getElementById('eyePupil');
+    if (!pupil) return;
+    const rect = eyeFloat.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const dx = (e.clientX - cx) / 30;
+    const dy = (e.clientY - cy) / 30;
+    const offX = Math.max(-6, Math.min(6, dx));
+    const offY = Math.max(-6, Math.min(6, dy));
+    pupil.style.transform = `translate(calc(-50% + ${offX}px), calc(-50% + ${offY}px))`;
+  });
+
+  eyeFloat.addEventListener('click', togglePopup);
+  closeBtn.addEventListener('click', closePopup);
+
+  /* ============================================================
+     STYLES
+     ============================================================ */
+  const style = document.createElement('style');
+  style.textContent = `
+    .third-eye-popup .num { color: #53df91; font-weight: 700; }
+    .third-eye-popup .num-waste { color: #f5c96a; font-weight: 700; }
+    .third-eye-popup .num-red { color: #ff7777; font-weight: 700; }
+    .third-eye-popup .store-name { color: #c9a0ff; font-weight: 600; }
+    .third-eye-popup .item-name { color: #53a5df; font-weight: 600; }
+
+    /* Voice button */
+    .third-eye-popup .voice-btn {
+      margin-left: auto;
+      background: transparent;
+      border: 1px solid #2d4239;
+      color: #53df91;
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 15px;
+      transition: all 0.2s;
+    }
+    .third-eye-popup .voice-btn:hover {
+      border-color: #53df91;
+      background: rgba(83, 223, 145, 0.1);
+    }
+    .third-eye-popup .voice-btn.muted {
+      color: #9aaba2;
+      border-color: #2d4239;
+    }
+    .third-eye-popup .voice-btn.speaking {
+      animation: voicePulse 1s ease-in-out infinite;
+      border-color: #53df91;
+    }
+    @keyframes voicePulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(83, 223, 145, 0.6); }
+      50% { box-shadow: 0 0 0 8px rgba(83, 223, 145, 0); }
+    }
+
+    /* Word-sync appearance — each newly revealed word fades in */
+    .third-eye-popup .sync-text {
+      display: inline;
+      line-height: 1.65;
+    }
+    .third-eye-popup .sync-text b,
+    .third-eye-popup .sync-text span {
+      display: inline;
+    }
+    .third-eye-popup .sync-text .word {
+      display: inline;
+      opacity: 0;
+      animation: wordFadeIn 0.22s ease-out forwards;
+    }
+    @keyframes wordFadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+  `;
+  document.head.appendChild(style);
+
+  restartRotation();
+  setTimeout(loadAllStores, 600);
+  setInterval(loadAllStores, 60000);
+
+})();
+
+</script>
 </body>
 </html>
-in this code use in  store menu with sub menu names stock wise https://ghostkmr.github.io/withstandinventory/
-Stock level tracker https://ghostkmr.github.io/inventorylevel/
-
-for about developer uselink https://github.com/GHOSTKMR
-
-make another menu master Bots, under that menu bot with some favicon :- https://ghostkmr.github.io/chatbot/
