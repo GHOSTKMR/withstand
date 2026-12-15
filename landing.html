@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Withstand | Building Qatar's Future</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%238a1538'/%3E%3Cpath d='M50 18L74 28V48C74 62 63 74 50 80C37 74 26 62 26 48V28Z' fill='white'/%3E%3C/svg%3E">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>
 :root{--bg:#fff;--soft:#f4f2f3;--ink:#1d1a22;--muted:#625d69;--line:#e3dee1;--brand:#8a1538;--accent:#8a1538;color-scheme:light} 
@@ -72,9 +72,590 @@ details details{margin-left:14px;border-left:2px solid var(--line);padding-left:
 @media(min-width:821px){.drawer.open{display:none}}
 @media(max-width:480px){.brand small{display:none}.fab span{display:none}.fab{padding:18px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.slide{transition:none}}
+
+/* ============================================================
+   FUTURISTIC HOLOGRAPHIC POP-UP — auto opens, auto fades away
+   ============================================================ */
+#holo-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 50%, rgba(8, 6, 16, 0.82), rgba(2, 1, 6, 0.96));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+  overflow: hidden;
+}
+#holo-overlay.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+#holo-overlay.leaving {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.9s ease;
+}
+
+#holo-overlay .particles {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(1px 1px at 20% 30%, rgba(140, 220, 255, 0.7), transparent),
+    radial-gradient(1px 1px at 70% 60%, rgba(255, 170, 120, 0.6), transparent),
+    radial-gradient(1.5px 1.5px at 40% 80%, rgba(255, 100, 160, 0.5), transparent),
+    radial-gradient(1px 1px at 85% 25%, rgba(120, 200, 255, 0.6), transparent),
+    radial-gradient(1.5px 1.5px at 10% 70%, rgba(255, 200, 140, 0.5), transparent),
+    radial-gradient(1px 1px at 55% 15%, rgba(200, 150, 255, 0.5), transparent);
+  background-size: 100% 100%;
+  animation: particleDrift 22s linear infinite alternate;
+  pointer-events: none;
+}
+@keyframes particleDrift {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(-12px, 8px, 0) scale(1.03); }
+  100% { transform: translate3d(10px, -10px, 0) scale(1); }
+}
+
+.holo-stage {
+  position: relative;
+  width: 480px;
+  max-width: 92vw;
+  perspective: 1200px;
+}
+
+.holo-ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 560px;
+  height: 560px;
+  max-width: 130vw;
+  max-height: 130vw;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: conic-gradient(from 0deg,
+    rgba(255, 90, 150, 0.0) 0deg,
+    rgba(255, 90, 150, 0.55) 40deg,
+    rgba(255, 170, 90, 0.6) 100deg,
+    rgba(120, 220, 255, 0.55) 180deg,
+    rgba(190, 120, 255, 0.55) 260deg,
+    rgba(255, 90, 150, 0.0) 360deg);
+  filter: blur(22px);
+  opacity: 0;
+  animation: ringSpin 9s linear infinite;
+  transition: opacity 0.9s ease 0.2s;
+  pointer-events: none;
+  z-index: 0;
+}
+#holo-overlay.visible .holo-ring { opacity: 0.75; }
+@keyframes ringSpin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+
+.holo-ring-sharp {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 500px;
+  height: 500px;
+  max-width: 118vw;
+  max-height: 118vw;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px solid transparent;
+  background:
+    linear-gradient(#05040a, #05040a) padding-box,
+    conic-gradient(from 90deg,
+      transparent 0deg,
+      rgba(255, 120, 170, 0.9) 30deg,
+      rgba(255, 200, 120, 0.9) 80deg,
+      transparent 140deg,
+      rgba(120, 210, 255, 0.9) 230deg,
+      transparent 300deg) border-box;
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
+  opacity: 0;
+  animation: ringSpinReverse 6s linear infinite;
+  transition: opacity 1s ease 0.35s;
+  pointer-events: none;
+  z-index: 0;
+}
+#holo-overlay.visible .holo-ring-sharp { opacity: 0.85; }
+@keyframes ringSpinReverse { to { transform: translate(-50%, -50%) rotate(-360deg); } }
+
+.holo-card {
+  position: relative;
+  z-index: 2;
+  background: linear-gradient(160deg, rgba(24, 16, 34, 0.92), rgba(10, 7, 18, 0.96));
+  border-radius: 26px;
+  padding: 46px 40px 38px;
+  text-align: center;
+  color: #f2ecff;
+  border: 1px solid rgba(255, 180, 140, 0.25);
+  box-shadow:
+    0 0 0 1px rgba(255, 190, 150, 0.08) inset,
+    0 30px 90px rgba(0, 0, 0, 0.85),
+    0 0 80px rgba(255, 100, 150, 0.18),
+    0 0 140px rgba(120, 200, 255, 0.12);
+  transform: translateY(30px) scale(0.94) rotateX(8deg);
+  opacity: 0;
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.7s ease;
+  overflow: hidden;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+#holo-overlay.visible .holo-card {
+  transform: translateY(0) scale(1) rotateX(0deg);
+  opacity: 1;
+}
+
+.holo-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -60%;
+  height: 60%;
+  background: linear-gradient(to bottom,
+    transparent,
+    rgba(140, 220, 255, 0.10),
+    rgba(255, 170, 120, 0.14),
+    transparent);
+  animation: scanSweep 4.5s linear infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+@keyframes scanSweep {
+  0%   { top: -60%; }
+  100% { top: 120%; }
+}
+
+.holo-card .corner {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border-color: rgba(255, 190, 150, 0.75);
+  border-style: solid;
+  border-width: 0;
+  z-index: 3;
+  pointer-events: none;
+  filter: drop-shadow(0 0 6px rgba(255, 150, 120, 0.6));
+  animation: cornerPulse 2.4s ease-in-out infinite;
+}
+.holo-card .corner.tl { top: 14px; left: 14px; border-top-width: 2px; border-left-width: 2px; border-top-left-radius: 8px; }
+.holo-card .corner.tr { top: 14px; right: 14px; border-top-width: 2px; border-right-width: 2px; border-top-right-radius: 8px; }
+.holo-card .corner.bl { bottom: 14px; left: 14px; border-bottom-width: 2px; border-left-width: 2px; border-bottom-left-radius: 8px; }
+.holo-card .corner.br { bottom: 14px; right: 14px; border-bottom-width: 2px; border-right-width: 2px; border-bottom-right-radius: 8px; }
+@keyframes cornerPulse {
+  0%, 100% { opacity: 0.55; }
+  50%      { opacity: 1; }
+}
+
+/* Emblem now holds the Ghost image instead of a font icon */
+.holo-emblem {
+  position: relative;
+  width: 104px;
+  height: 104px;
+  margin: 0 auto 20px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  overflow: hidden;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 180, 140, 0.25), rgba(20, 12, 28, 0.9) 70%);
+  border: 1px solid rgba(255, 190, 150, 0.45);
+  box-shadow:
+    0 0 30px rgba(255, 120, 150, 0.45),
+    0 0 60px rgba(120, 200, 255, 0.25) inset;
+  animation: emblemFloat 3.6s ease-in-out infinite;
+  z-index: 2;
+}
+.holo-emblem img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  filter: drop-shadow(0 0 12px rgba(255, 170, 140, 0.7)) brightness(1.05);
+  animation: emblemGlow 2.8s ease-in-out infinite alternate;
+}
+.holo-emblem::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 190, 150, 0.55);
+  box-shadow: 0 0 20px rgba(255, 150, 120, 0.5) inset;
+  pointer-events: none;
+  animation: emblemRingPulse 2.8s ease-in-out infinite;
+}
+@keyframes emblemRingPulse {
+  0%, 100% { opacity: 0.6; transform: scale(1); }
+  50%      { opacity: 1; transform: scale(1.04); }
+}
+@keyframes emblemFloat {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-8px); }
+}
+@keyframes emblemGlow {
+  0%   { filter: drop-shadow(0 0 8px rgba(255, 150, 120, 0.5)) brightness(1.05); }
+  100% { filter: drop-shadow(0 0 22px rgba(140, 210, 255, 0.9)) brightness(1.15); }
+}
+
+.holo-title {
+  font-family: 'Orbitron', 'IBM Plex Sans', sans-serif;
+  font-size: clamp(1.8rem, 5vw, 2.4rem);
+  font-weight: 900;
+  letter-spacing: 2px;
+  margin: 0 0 4px;
+  line-height: 1.1;
+  background: linear-gradient(100deg,
+    #ffffff 0%, #ffd9c2 20%, #ff9ec0 40%,
+    #9ad4ff 60%, #ffffff 80%, #ffd9c2 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmerTitle 4.5s linear infinite;
+  position: relative;
+  z-index: 2;
+  text-shadow: 0 0 30px rgba(255, 150, 180, 0.25);
+}
+@keyframes shimmerTitle {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 250% 50%; }
+}
+
+.holo-title::before,
+.holo-title::after {
+  content: "Ghost.kmr";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background: inherit;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  pointer-events: none;
+  opacity: 0;
+}
+#holo-overlay.visible .holo-title::before {
+  animation: glitchOne 0.55s steps(2, end) 0.65s 1;
+}
+#holo-overlay.visible .holo-title::after {
+  animation: glitchTwo 0.55s steps(2, end) 0.65s 1;
+}
+@keyframes glitchOne {
+  0%   { opacity: 1; transform: translate(-2px, 1px); clip-path: inset(0 0 60% 0); filter: hue-rotate(40deg); }
+  30%  { opacity: 0.8; transform: translate(2px, -1px); clip-path: inset(40% 0 20% 0); }
+  60%  { opacity: 0.6; transform: translate(-1px, 2px); clip-path: inset(70% 0 0 0); }
+  100% { opacity: 0; transform: translate(0); }
+}
+@keyframes glitchTwo {
+  0%   { opacity: 1; transform: translate(2px, -1px); clip-path: inset(50% 0 10% 0); filter: hue-rotate(-40deg); }
+  30%  { opacity: 0.7; transform: translate(-2px, 1px); clip-path: inset(10% 0 60% 0); }
+  60%  { opacity: 0.5; transform: translate(1px, -2px); clip-path: inset(0 0 80% 0); }
+  100% { opacity: 0; transform: translate(0); }
+}
+
+.holo-sub {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.72rem;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: #ffb991;
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 2;
+  animation: subPulse 3s ease-in-out infinite;
+}
+@keyframes subPulse {
+  0%, 100% { opacity: 0.7; letter-spacing: 6px; }
+  50%      { opacity: 1; letter-spacing: 8px; }
+}
+
+.holo-msg {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: #d6cce6;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(160, 200, 255, 0.14);
+  border-radius: 14px;
+  padding: 14px 18px;
+  margin-bottom: 26px;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+}
+.holo-msg i {
+  color: #9ad4ff;
+  font-size: 1.1rem;
+  filter: drop-shadow(0 0 8px rgba(120, 200, 255, 0.8));
+  animation: iconSpin 5s linear infinite;
+}
+@keyframes iconSpin {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  50%      { transform: rotate(15deg) scale(1.1); }
+}
+
+.holo-progress {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 6px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  margin-bottom: 6px;
+  box-shadow: 0 0 0 1px rgba(255, 190, 150, 0.15) inset;
+}
+.holo-progress span {
+  display: block;
+  height: 100%;
+  width: 0%;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #ff5e8a, #ff9e6b, #5ec8ff, #b06bff);
+  background-size: 300% 100%;
+  animation: btnFlow 3s linear infinite;
+  box-shadow: 0 0 18px rgba(255, 120, 160, 0.7);
+  transition: width 0.12s linear;
+}
+.holo-progress-label {
+  position: relative;
+  z-index: 2;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.6rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #8b7f9e;
+  margin-bottom: 18px;
+  text-align: center;
+}
+
+.holo-foot {
+  margin-top: 6px;
+  font-family: 'Orbitron', sans-serif;
+  font-size: 0.6rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: #8b7f9e;
+  position: relative;
+  z-index: 2;
+}
+.holo-foot i {
+  color: #ff9e6b;
+  margin-right: 6px;
+  filter: drop-shadow(0 0 8px rgba(255, 150, 100, 0.7));
+}
+
+/* ============================================================
+   FIXED FUTURISTIC DEVELOPER TAG — always visible
+   ============================================================ */
+#dev-tag {
+  position: fixed;
+  bottom: 26px;
+  left: 26px;
+  z-index: 99998;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 20px 10px 14px;
+  border-radius: 16px;
+  background: linear-gradient(140deg, rgba(20, 14, 28, 0.92), rgba(8, 6, 14, 0.96));
+  border: 1px solid transparent;
+  background-clip: padding-box;
+  color: #f0e9ff;
+  font-family: 'Orbitron', sans-serif;
+  box-shadow:
+    0 0 0 1px rgba(255, 190, 150, 0.25) inset,
+    0 18px 50px rgba(0, 0, 0, 0.65),
+    0 0 40px rgba(255, 100, 150, 0.2);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  pointer-events: auto;
+  cursor: default;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s;
+  overflow: visible;
+}
+#dev-tag::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 17px;
+  padding: 1px;
+  background: conic-gradient(from 0deg,
+    rgba(255, 100, 150, 0.9),
+    rgba(255, 190, 120, 0.9),
+    rgba(120, 210, 255, 0.9),
+    rgba(190, 120, 255, 0.9),
+    rgba(255, 100, 150, 0.9));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: tagBorderSpin 5s linear infinite;
+  pointer-events: none;
+  opacity: 0.85;
+}
+@keyframes tagBorderSpin { to { transform: rotate(360deg); } }
+
+#dev-tag:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow:
+    0 0 0 1px rgba(255, 200, 160, 0.4) inset,
+    0 24px 60px rgba(0, 0, 0, 0.75),
+    0 0 60px rgba(255, 120, 170, 0.4);
+}
+
+/* Tag icon now uses the Ghost image */
+#dev-tag .tag-icon {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  overflow: hidden;
+  background: radial-gradient(circle at 35% 30%, rgba(255, 170, 130, 0.35), rgba(20, 12, 28, 0.9) 70%);
+  border: 1px solid rgba(255, 190, 150, 0.4);
+  box-shadow: 0 0 18px rgba(255, 120, 150, 0.4);
+  animation: tagIconFloat 3.2s ease-in-out infinite;
+}
+#dev-tag .tag-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: drop-shadow(0 0 6px rgba(255, 170, 140, 0.8)) brightness(1.05);
+}
+@keyframes tagIconFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50%      { transform: translateY(-3px) rotate(4deg); }
+}
+
+#dev-tag .tag-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+#dev-tag .tag-text b {
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  background: linear-gradient(110deg, #fff6ec, #ffc49a, #ff8fb8, #a8dcff);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: tagTextShimmer 4s linear infinite;
+}
+@keyframes tagTextShimmer {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 220% 50%; }
+}
+#dev-tag .tag-text small {
+  font-size: 0.55rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #a99bb8;
+  font-weight: 500;
+}
+
+#dev-tag .tag-status {
+  position: relative;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #8cffb0;
+  box-shadow: 0 0 12px #8cffb0, 0 0 24px rgba(140, 255, 176, 0.5);
+  margin-left: 4px;
+}
+#dev-tag .tag-status::after {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid rgba(140, 255, 176, 0.6);
+  animation: statusRipple 2s ease-out infinite;
+}
+@keyframes statusRipple {
+  0%   { transform: scale(0.7); opacity: 0.9; }
+  100% { transform: scale(2); opacity: 0; }
+}
+
+@media (max-width: 520px) {
+  .holo-card { padding: 34px 22px 28px; }
+  .holo-emblem { width: 84px; height: 84px; }
+  .holo-msg { font-size: 0.85rem; padding: 12px 14px; }
+  #dev-tag {
+    bottom: 16px;
+    left: 12px;
+    padding: 8px 14px 8px 10px;
+    gap: 8px;
+  }
+  #dev-tag .tag-icon { width: 30px; height: 30px; }
+  #dev-tag .tag-text b { font-size: 0.72rem; }
+  #dev-tag .tag-text small { font-size: 0.48rem; letter-spacing: 1.5px; }
+  .holo-ring { width: 380px; height: 380px; }
+  .holo-ring-sharp { width: 340px; height: 340px; }
+}
 </style>
 </head>
 <body>
+
+<!-- ============================================================
+     FUTURISTIC HOLOGRAPHIC POP-UP — auto opens, auto fades away
+     ============================================================ -->
+<div id="holo-overlay" role="dialog" aria-modal="true" aria-label="Ghost.kmr Production">
+  <div class="particles"></div>
+  <div class="holo-stage">
+    <div class="holo-ring"></div>
+    <div class="holo-ring-sharp"></div>
+    <div class="holo-card">
+      <span class="corner tl"></span>
+      <span class="corner tr"></span>
+      <span class="corner bl"></span>
+      <span class="corner br"></span>
+
+      <div class="holo-emblem">
+        <!-- GHOST_IMG: Ghost (Call of Duty) image -->
+        <img src="https://wallpaper.dog/large/20667398.jpg" alt="Ghost — Ghost.kmr Production" loading="eager" referrerpolicy="no-referrer">
+      </div>
+
+      <h2 class="holo-title">Ghost.kmr</h2>
+      <div class="holo-sub">Production</div>
+
+      <div class="holo-msg">
+        <i class="fas fa-bolt"></i>
+        <span>Welcome to <strong>Withstand</strong> — a next-generation experience engineered by Ghost.kmr Production.</span>
+      </div>
+
+      <div class="holo-progress"><span id="holoBar"></span></div>
+      <div class="holo-progress-label" id="holoLabel">Initializing experience…</div>
+
+      <div class="holo-foot">
+        <i class="fas fa-crown"></i> futuristic digital craft
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     FIXED FUTURISTIC DEVELOPER TAG — always visible
+     ============================================================ -->
+<div id="dev-tag" aria-label="Ghost.kmr Production developer tag">
+  <div class="tag-icon">
+    <!-- GHOST_IMG: same Ghost image -->
+    <img src="https://wallpaper.dog/large/20667398.jpg" alt="Ghost" loading="eager" referrerpolicy="no-referrer">
+  </div>
+  <div class="tag-text">
+    <b>Ghost.kmr</b>
+    <small>Production</small>
+  </div>
+  <span class="tag-status"></span>
+</div>
+
 <header>
   <div class="wrap bar">
     <a class="brand" href="#"><i class="fas fa-shield-halved"></i><span><b>Withstand</b><small>Building Qatar's Future</small></span></a>
@@ -104,7 +685,6 @@ details details{margin-left:14px;border-left:2px solid var(--line);padding-left:
     <p>Inventory, store operations, sales and training tools for your teams, all in one place.</p>
     <a class="cta" href="#solutions">View all solutions</a>
   </div>
-  <!-- nine-point edge, after the Qatar flag -->
   <svg class="edge" viewBox="0 0 18 2" preserveAspectRatio="none" aria-hidden="true"><path d="M0 2V1L1 0 2 1 3 0 4 1 5 0 6 1 7 0 8 1 9 0 10 1 11 0 12 1 13 0 14 1 15 0 16 1 17 0 18 1V2Z"/></svg>
 </section>
 
@@ -123,7 +703,6 @@ details details{margin-left:14px;border-left:2px solid var(--line);padding-left:
 
 <script>
 const gh = 'https://ghostkmr.github.io/';
-// Edit this list to add or move apps: the menu, mobile menu and page all use it.
 const MENU = [
   ['Inventory & stock', 'Stock, expiry and waste control', [
     ['StockWise', 'Store inventory management', 'boxes-stacked', gh+'withstandinventory/'],
@@ -178,6 +757,73 @@ let s = 0;
 slides[0].classList.add('on');
 setInterval(() => { slides[s].classList.remove('on'); s = (s+1) % slides.length; slides[s].classList.add('on'); }, 5000);
 $('year').textContent = new Date().getFullYear();
+
+/* ============================================================
+   AUTO POP-UP: appears on load, shows message, fades away
+   ============================================================ */
+(function () {
+  const overlay = document.getElementById('holo-overlay');
+  const bar     = document.getElementById('holoBar');
+  const label   = document.getElementById('holoLabel');
+
+  const SHOW_AT   = 280;
+  const RUN_MS    = 2600;
+  const HOLD_MS   = 650;
+  const FADE_MS   = 950;
+
+  setTimeout(() => {
+    overlay.classList.add('visible');
+
+    let start = null;
+    const steps = [
+      [0.00, 'Initializing experience…'],
+      [0.25, 'Loading holographic interface…'],
+      [0.50, 'Warming up neural link…'],
+      [0.75, 'Calibrating visuals…'],
+      [0.95, 'Almost ready…'],
+      [1.00, 'Ready']
+    ];
+
+    function tick(ts) {
+      if (start === null) start = ts;
+      const p = Math.min((ts - start) / RUN_MS, 1);
+      bar.style.width = (p * 100).toFixed(1) + '%';
+
+      for (let i = steps.length - 1; i >= 0; i--) {
+        if (p >= steps[i][0]) { label.textContent = steps[i][1]; break; }
+      }
+
+      if (p < 1) {
+        requestAnimationFrame(tick);
+      } else {
+        setTimeout(() => {
+          overlay.classList.remove('visible');
+          overlay.classList.add('leaving');
+          setTimeout(() => {
+            overlay.style.display = 'none';
+            overlay.classList.remove('leaving');
+          }, FADE_MS);
+        }, HOLD_MS);
+      }
+    }
+    requestAnimationFrame(tick);
+  }, SHOW_AT);
+
+  function skip() {
+    if (overlay.classList.contains('visible') && !overlay.classList.contains('leaving')) {
+      overlay.classList.remove('visible');
+      overlay.classList.add('leaving');
+      setTimeout(() => {
+        overlay.style.display = 'none';
+        overlay.classList.remove('leaving');
+      }, FADE_MS);
+    }
+  }
+  overlay.addEventListener('click', skip);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') skip();
+  });
+})();
 </script>
 </body>
 </html>
