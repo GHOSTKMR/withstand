@@ -716,7 +716,9 @@ const MENU = [
     ['Sales Portal', 'Sales performance and finance', 'chart-line', gh+'financecorp/']]],
   ['Learning & support', 'Training and help', [
     ['Academy', 'Video tutorials', 'graduation-cap', gh+'2026/tutorial.html'],
-    ['Withstand Bot', 'AI assistant and support', 'robot', gh+'chatbot/']]]
+    ['Withstand Bot', 'AI assistant and support', 'robot', gh+'chatbot/']]],
+  ['Clients', 'Client projects and portals', [
+    ['Anthony', 'Anthony client portal', 'user-tie', gh+'anthonyfiles/']]]
 ];
 const $ = id => document.getElementById(id);
 const links = apps => apps.map(([n,d,i,u]) => `<a class="item" href="${u}"><i class="fas fa-${i}"></i><span><b>${n}</b><small>${d}</small></span></a>`).join('');
