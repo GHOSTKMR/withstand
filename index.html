@@ -133,33 +133,152 @@
         body.dark .login-title { color: #eaf0f8; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.70), 0 0 20px rgba(0, 0, 0, 0.50); }
         .login-subtitle { font-family: var(--font-body); font-size: 0.95rem; color: #d8e2ee; text-align: center; margin-bottom: 28px; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55); }
         body.dark .login-subtitle { color: #b8c8da; text-shadow: 0 1px 6px rgba(0, 0, 0, 0.70); }
+
+        /* ===== FUTURISTIC PASSWORD INPUT — CIRCLE ON RECTANGLE ===== */
+        .futuristic-input-wrap {
+            position: relative;
+            margin: 22px 0 10px;
+            display: flex;
+            align-items: center;
+            background: rgba(10, 22, 40, 0.42);
+            border-radius: 60px;
+            border: 1.5px solid rgba(255, 255, 255, 0.20);
+            box-shadow: 0 0 0 0 rgba(232, 122, 62, 0.0), 0 8px 32px rgba(0, 0, 0, 0.40), inset 0 0 18px rgba(232, 122, 62, 0.08);
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            padding-left: 68px;
+            min-height: 64px;
+        }
+        .futuristic-input-wrap:focus-within {
+            border-color: var(--orange-light);
+            box-shadow: 0 0 0 3px rgba(232, 122, 62, 0.28), 0 8px 32px rgba(0, 0, 0, 0.40), inset 0 0 28px rgba(232, 122, 62, 0.25);
+            transform: scale(1.01);
+        }
+        /* Circular translucent badge sitting on the rectangle */
+        .futuristic-input-wrap .input-icon {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.10);
+            border: 1.5px solid rgba(255, 255, 255, 0.28);
+            box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255,255,255,0.22), inset 0 0 12px rgba(255,255,255,0.10);
+            backdrop-filter: blur(10px) saturate(140%);
+            -webkit-backdrop-filter: blur(10px) saturate(140%);
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 1.1rem;
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 2;
+            pointer-events: none;
+        }
+        .futuristic-input-wrap .input-icon::after {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            animation: badgeRing 2.6s ease-in-out infinite;
+        }
+        @keyframes badgeRing {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.12); opacity: 0.12; }
+        }
+        .futuristic-input-wrap:focus-within .input-icon {
+            background: rgba(232, 122, 62, 0.28);
+            border-color: rgba(240, 148, 88, 0.85);
+            color: #ffffff;
+            box-shadow: 0 4px 22px rgba(232, 122, 62, 0.45), inset 0 1px 0 rgba(255,255,255,0.30), inset 0 0 16px rgba(232, 122, 62, 0.35);
+            transform: translateY(-50%) scale(1.06);
+        }
+        .futuristic-input-wrap:focus-within .input-icon::after {
+            border-color: rgba(240, 148, 88, 0.55);
+        }
+
+        .futuristic-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            outline: none;
+            padding: 18px 20px 18px 8px;
+            font-family: var(--font-body);
+            font-size: 1.1rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            color: #f0f4f8;
+            caret-color: var(--orange-light);
+            width: 100%;
+        }
+        .futuristic-input::placeholder {
+            color: rgba(255, 255, 255, 0.38);
+            letter-spacing: 1px;
+            font-weight: 400;
+            font-size: 0.95rem;
+        }
+        .futuristic-input-wrap .input-glow {
+            position: absolute;
+            inset: 0;
+            border-radius: 60px;
+            pointer-events: none;
+            background: radial-gradient(ellipse at 22% 50%, rgba(232, 122, 62, 0.22), transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+        .futuristic-input-wrap:focus-within .input-glow {
+            opacity: 1;
+        }
+        /* subtle scan line effect */
+        .futuristic-input-wrap::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 12%;
+            width: 76%;
+            height: 1.5px;
+            background: linear-gradient(90deg, transparent, var(--orange-light), var(--accent), var(--orange-light), transparent);
+            background-size: 200% 100%;
+            border-radius: 2px;
+            opacity: 0.7;
+            animation: scanLine 3s linear infinite;
+            pointer-events: none;
+        }
+        @keyframes scanLine {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        body.dark .futuristic-input-wrap {
+            background: rgba(5, 12, 24, 0.60);
+            border-color: rgba(168, 188, 212, 0.24);
+            box-shadow: 0 0 0 0 rgba(74, 143, 212, 0.0), 0 8px 32px rgba(0, 0, 0, 0.55), inset 0 0 18px rgba(74, 143, 212, 0.10);
+        }
+        body.dark .futuristic-input-wrap:focus-within {
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 3px rgba(74, 143, 212, 0.28), 0 8px 32px rgba(0, 0, 0, 0.55), inset 0 0 28px rgba(74, 143, 212, 0.25);
+        }
+        body.dark .futuristic-input-wrap::after {
+            background: linear-gradient(90deg, transparent, var(--primary-light), var(--accent), var(--primary-light), transparent);
+        }
+        body.dark .futuristic-input-wrap:focus-within .input-icon {
+            background: rgba(74, 143, 212, 0.28);
+            border-color: rgba(107, 166, 227, 0.85);
+            box-shadow: 0 4px 22px rgba(74, 143, 212, 0.45), inset 0 1px 0 rgba(255,255,255,0.25), inset 0 0 16px rgba(74, 143, 212, 0.35);
+        }
+
         .btn-login { font-family: var(--font-display); background: linear-gradient(135deg, var(--orange) 0%, var(--orange-light) 100%); color: #ffffff; border: none; border-radius: 60px; padding: 16px 28px; font-weight: 600; font-size: 1.05rem; letter-spacing: 0.03em; width: 100%; transition: all var(--transition-fast); margin-top: 12px; position: relative; overflow: hidden; box-shadow: 0 8px 24px rgba(232, 122, 62, 0.35); text-shadow: 0 1px 2px rgba(0, 0, 0, 0.20); }
         .btn-login::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.35), transparent); transition: left 0.6s ease; }
         .btn-login:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgba(232, 122, 62, 0.45); }
         .btn-login:hover::before { left: 100%; }
         .btn-login:active { transform: translateY(0) scale(0.98); }
-        .btn-login.listening { background: linear-gradient(135deg, #2c5a7a 0%, #1a3b5d 100%); box-shadow: 0 0 0 0 rgba(44, 90, 122, 0.7); animation: pulseRing 1.5s infinite; }
-        @keyframes pulseRing { 0% { box-shadow: 0 0 0 0 rgba(44, 90, 122, 0.7); } 70% { box-shadow: 0 0 0 18px rgba(44, 90, 122, 0); } 100% { box-shadow: 0 0 0 0 rgba(44, 90, 122, 0); } }
+
         .error-msg { font-family: var(--font-body); color: #ff6b6b; font-size: 0.9rem; font-weight: 600; margin-top: 14px; text-align: center; min-height: 24px; transition: all var(--transition-fast); letter-spacing: 0.01em; text-shadow: 0 1px 4px rgba(0, 0, 0, 0.65); }
         .error-msg:not(:empty) { animation: shake 0.4s cubic-bezier(0.36, 0.07, 0.19, 0.97); }
         @keyframes shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-8px); } 40% { transform: translateX(8px); } 60% { transform: translateX(-5px); } 80% { transform: translateX(5px); } }
-
-        /* ===== FUTURISTIC LISTENING RING (inside card) ===== */
-        .mic-stage { position: relative; display: flex; align-items: center; justify-content: center; height: 140px; margin: 8px 0 18px; }
-        .mic-ring { position: absolute; border-radius: 50%; border: 1px solid rgba(255,255,255,0.18); }
-        .mic-ring.r1 { width: 120px; height: 120px; animation: micSpin 8s linear infinite; border-style: dashed; }
-        .mic-ring.r2 { width: 96px; height: 96px; animation: micSpinRev 12s linear infinite; border-color: rgba(232,122,62,0.5); }
-        .mic-ring.r3 { width: 70px; height: 70px; border-color: rgba(255,255,255,0.25); animation: micPulse 1.8s ease-in-out infinite; }
-        @keyframes micSpin { to { transform: rotate(360deg); } }
-        @keyframes micSpinRev { to { transform: rotate(-360deg); } }
-        @keyframes micPulse { 50% { transform: scale(1.12); opacity: .55; } }
-        .mic-core { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: radial-gradient(circle at 35% 30%, #f09458, #e87a3e 60%, #b85a24); color: #fff; font-size: 1.4rem; box-shadow: 0 0 24px rgba(232,122,62,.7), inset 0 0 12px rgba(255,255,255,.35); position: relative; z-index: 2; }
-        .mic-wave { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 4px; z-index: 1; }
-        .mic-wave span { width: 4px; height: 10px; border-radius: 4px; background: rgba(255,255,255,0.5); animation: micBar 1s ease-in-out infinite; }
-        .mic-wave span:nth-child(2){animation-delay:.1s}.mic-wave span:nth-child(3){animation-delay:.2s}
-        .mic-wave span:nth-child(4){animation-delay:.3s}.mic-wave span:nth-child(5){animation-delay:.4s}
-        .mic-wave span:nth-child(6){animation-delay:.5s}.mic-wave span:nth-child(7){animation-delay:.6s}
-        @keyframes micBar { 50% { height: 28px; opacity: 1; } }
 
         /* ===== ACCESS GRANTED / DENIED OVERLAY ===== */
         .verdict { position: fixed; inset: 0; z-index: 5000; display: none; align-items: center; justify-content: center; flex-direction: column; gap: 18px; pointer-events: none; }
@@ -191,7 +310,10 @@
         ::-webkit-scrollbar-thumb:hover { background: var(--orange); }
 
         @media (max-width: 768px) { .app-container { padding: 28px 18px; } .brand-company { font-size: 3.2rem; letter-spacing: 0.08em; -webkit-text-stroke: 1.2px rgba(255, 255, 255, 0.5); } .brand-main { font-size: 1.6rem; } .login-card { padding: 36px 28px 32px; } .lang-btn { padding: 5px 10px; font-size: 0.7rem; } }
-        @media (max-width: 576px) { .app-container { padding: 20px 14px; } .brand-company { font-size: 2.4rem; letter-spacing: 0.06em; -webkit-text-stroke: 1px rgba(255, 255, 255, 0.45); } .brand-main { font-size: 1.3rem; } .brand-sub { font-size: 0.9rem; } .login-card { padding: 32px 22px 28px; border-radius: 24px; } .login-title { font-size: 1.5rem; } .device-clock { font-size: 1.2rem; padding: 6px 16px; } .device-clock i { font-size: 1rem; } .btn-top { padding: 6px 14px; font-size: 0.8rem; } .lang-btn { padding: 4px 8px; font-size: 0.65rem; } }
+        @media (max-width: 576px) { .app-container { padding: 20px 14px; } .brand-company { font-size: 2.4rem; letter-spacing: 0.06em; -webkit-text-stroke: 1px rgba(255, 255, 255, 0.45); } .brand-main { font-size: 1.3rem; } .brand-sub { font-size: 0.9rem; } .login-card { padding: 32px 22px 28px; border-radius: 24px; } .login-title { font-size: 1.5rem; } .device-clock { font-size: 1.2rem; padding: 6px 16px; } .device-clock i { font-size: 1rem; } .btn-top { padding: 6px 14px; font-size: 0.8rem; } .lang-btn { padding: 4px 8px; font-size: 0.65rem; }
+            .futuristic-input-wrap { padding-left: 60px; min-height: 58px; }
+            .futuristic-input-wrap .input-icon { width: 40px; height: 40px; left: 9px; font-size: 1rem; }
+            .futuristic-input { padding: 14px 16px 14px 6px; font-size: 1rem; } }
         @media (max-width: 400px) { .clock-container { flex-direction: column; align-items: stretch; gap: 8px; } .device-clock { justify-content: center; } .d-flex.gap-2 { justify-content: center; } .brand-company { font-size: 1.9rem; letter-spacing: 0.04em; -webkit-text-stroke: 0.8px rgba(255, 255, 255, 0.4); } .brand-main { font-size: 1.1rem; } .login-card { padding: 28px 18px 24px; } .lang-switcher { gap: 3px; padding: 3px; } .lang-btn { padding: 4px 6px; font-size: 0.6rem; } }
 
         body.rtl { font-family: 'Cairo', 'Noto Sans Devanagari', 'Inter', sans-serif; }
@@ -257,22 +379,19 @@
         </div>
 
         <div class="login-card" id="loginCard">
-            <h2 class="login-title" id="loginTitle">Voice Access</h2>
-            <p class="login-subtitle" id="loginSubtitle">Listening…</p>
+            <h2 class="login-title" id="loginTitle">Secure Access</h2>
+            <p class="login-subtitle" id="loginSubtitle">Enter password to continue</p>
 
-            <div class="mic-stage" aria-hidden="true">
-                <div class="mic-ring r1"></div>
-                <div class="mic-ring r2"></div>
-                <div class="mic-ring r3"></div>
-                <div class="mic-wave">
-                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-                </div>
-                <div class="mic-core"><i class="fas fa-microphone"></i></div>
+            <!-- Futuristic password input: translucent circle on rectangle -->
+            <div class="futuristic-input-wrap">
+                <span class="input-icon"><i class="fas fa-key"></i></span>
+                <input type="password" id="passwordInput" class="futuristic-input" placeholder="Enter access code" autocomplete="off" inputmode="numeric" maxlength="6" aria-label="Password">
+                <div class="input-glow"></div>
             </div>
 
             <button class="btn-login" id="loginBtn" type="button">
-                <i class="fas fa-microphone me-2"></i>
-                <span id="loginBtnText">Start Listening</span>
+                <i class="fas fa-lock-open me-2"></i>
+                <span id="loginBtnText">Unlock</span>
             </button>
             <div class="error-msg" id="errorMsg"></div>
         </div>
@@ -290,8 +409,8 @@
         (function() {
             "use strict";
 
-            const WAKE = /(hello|hey|hi|ok|okay)\s+jarvis/i;
             const REDIRECT_PAGE = "https://ghostkmr.github.io/withstand/landing.html";
+            const CORRECT_PASSWORD = "123456";
 
             const body = document.body;
             const clockText = document.getElementById('clockText');
@@ -301,6 +420,7 @@
             const loginBtn = document.getElementById('loginBtn');
             const loginBtnText = document.getElementById('loginBtnText');
             const errorMsg = document.getElementById('errorMsg');
+            const passwordInput = document.getElementById('passwordInput');
 
             const brandCompany = document.getElementById('brandCompany');
             const brandMain = document.getElementById('brandMain');
@@ -314,76 +434,49 @@
 
             let currentLang = 'en';
             let isDark = false;
-            let rec = null;
-            let listening = false;
             let redirecting = false;
-            let voice = null;
             let verdictTimer = null;
 
             const i18n = {
                 en: {
                     brandCompany: "WITH STAND", brandMain: "Wrap & Go!",
                     brandSub: "In-store Data Application Program",
-                    loginTitle: "Voice Access", loginSubtitle: "Listening…",
-                    loginBtn: "Start Listening", listeningBtn: "Listening…",
-                    themeDark: "Dark", themeLight: "Light", redirecting: "Redirecting...",
+                    loginTitle: "Secure Access", loginSubtitle: "Enter password to continue",
+                    loginBtn: "Unlock", redirecting: "Redirecting...",
                     granted: "Access Granted", grantedSub: "Opening secure area…",
-                    denied: "Access Denied", deniedSub: "Restricted area.",
-                    deniedSpeech: "Access denied. This area is restricted.",
-                    noVoice: "Voice recognition is not supported in this browser.",
-                    micDenied: "Microphone access denied. Please allow it.",
-                    micFail: "Could not start the microphone."
+                    denied: "Access Denied", deniedSub: "Incorrect password.",
+                    deniedSpeech: "Access denied. Incorrect password.",
+                    placeholder: "Enter access code",
+                    wrongPassword: "Incorrect password. Access denied."
                 },
                 ar: {
                     brandCompany: "ويث ستاند", brandMain: "!Wrap & Go",
                     brandSub: "برنامج تطبيقات البيانات داخل المتجر",
-                    loginTitle: "الوصول الصوتي", loginSubtitle: "جارٍ الاستماع…",
-                    loginBtn: "ابدأ الاستماع", listeningBtn: "جارٍ الاستماع…",
-                    themeDark: "داكن", themeLight: "فاتح", redirecting: "جارٍ الدخول...",
+                    loginTitle: "وصول آمن", loginSubtitle: "أدخل كلمة المرور للمتابعة",
+                    loginBtn: "فتح", redirecting: "جارٍ الدخول...",
                     granted: "تم منح الوصول", grantedSub: "فتح المنطقة الآمنة…",
-                    denied: "تم رفض الوصول", deniedSub: "منطقة مقيدة.",
-                    deniedSpeech: "تم رفض الوصول. هذه المنطقة مقيدة.",
-                    noVoice: "التعرف على الصوت غير مدعوم في هذا المتصفح.",
-                    micDenied: "تم رفض الوصول إلى الميكروفون. يرجى السماح بذلك.",
-                    micFail: "تعذر تشغيل الميكروفون."
+                    denied: "تم رفض الوصول", deniedSub: "كلمة مرور خاطئة.",
+                    deniedSpeech: "تم رفض الوصول. كلمة مرور خاطئة.",
+                    placeholder: "أدخل رمز الوصول",
+                    wrongPassword: "كلمة المرور غير صحيحة. تم رفض الوصول."
                 },
                 hi: {
                     brandCompany: "विद स्टैंड", brandMain: "रैप एंड गो!",
                     brandSub: "इन-स्टोर डेटा एप्लीकेशन प्रोग्राम",
-                    loginTitle: "वॉइस एक्सेस", loginSubtitle: "सुन रहा है…",
-                    loginBtn: "सुनना शुरू करें", listeningBtn: "सुन रहा है…",
-                    themeDark: "डार्क", themeLight: "लाइट", redirecting: "रीडायरेक्ट हो रहा है...",
+                    loginTitle: "सुरक्षित एक्सेस", loginSubtitle: "जारी रखने के लिए पासवर्ड दर्ज करें",
+                    loginBtn: "अनलॉक", redirecting: "रीडायरेक्ट हो रहा है...",
                     granted: "एक्सेस मंज़ूर", grantedSub: "सुरक्षित क्षेत्र खुल रहा है…",
-                    denied: "एक्सेस अस्वीकृत", deniedSub: "प्रतिबंधित क्षेत्र।",
-                    deniedSpeech: "एक्सेस अस्वीकृत। यह क्षेत्र प्रतिबंधित है।",
-                    noVoice: "इस ब्राउज़र में वॉइस रिकग्निशन समर्थित नहीं है।",
-                    micDenied: "माइक्रोफ़ोन एक्सेस अस्वीकृत। कृपया अनुमति दें।",
-                    micFail: "माइक्रोफ़ोन शुरू नहीं हो सका।"
+                    denied: "एक्सेस अस्वीकृत", deniedSub: "गलत पासवर्ड।",
+                    deniedSpeech: "एक्सेस अस्वीकृत। गलत पासवर्ड।",
+                    placeholder: "एक्सेस कोड दर्ज करें",
+                    wrongPassword: "गलत पासवर्ड। एक्सेस अस्वीकृत।"
                 }
             };
-
-            // ---- female voice ----
-            function pickVoice() {
-                if (!('speechSynthesis' in window)) return;
-                const all = speechSynthesis.getVoices();
-                const en = all.filter(v => /^en/i.test(v.lang));
-                const femaleNames = /female|samantha|victoria|karen|moira|tessa|fiona|zira|susan|hazel|serena|allison|ava|kate|libby|sonia|michelle|emma|jenny|aria|google uk english female|google us english/i;
-                voice = en.find(v => femaleNames.test(v.name))
-                     || all.find(v => femaleNames.test(v.name))
-                     || en.find(v => /gb|uk/i.test(v.lang))
-                     || en[0]
-                     || all[0];
-            }
-            if ('speechSynthesis' in window) {
-                pickVoice();
-                speechSynthesis.onvoiceschanged = pickVoice;
-            }
 
             function speakText(text, lang) {
                 if (!('speechSynthesis' in window)) return;
                 try { speechSynthesis.cancel(); } catch (e) {}
                 const u = new SpeechSynthesisUtterance(text);
-                if (voice) u.voice = voice;
                 u.lang = lang === 'ar' ? 'ar-SA' : (lang === 'hi' ? 'hi-IN' : 'en-US');
                 u.rate = 1.04;
                 u.pitch = 1.28;
@@ -423,7 +516,8 @@
                 brandSub.textContent = t.brandSub;
                 loginTitle.textContent = t.loginTitle;
                 loginSubtitle.textContent = t.loginSubtitle;
-                loginBtnText.textContent = listening ? t.listeningBtn : t.loginBtn;
+                loginBtnText.textContent = t.loginBtn;
+                passwordInput.placeholder = t.placeholder;
                 errorMsg.textContent = '';
                 themeLabel.textContent = isDark ? t.themeLight : t.themeDark;
 
@@ -434,7 +528,6 @@
                 btn.addEventListener('click', () => applyLanguage(btn.dataset.lang));
             });
 
-            // ---- verdict overlay ----
             function showVerdict(granted) {
                 clearTimeout(verdictTimer);
                 verdictEl.classList.remove('granted', 'denied');
@@ -453,13 +546,10 @@
             function goLanding() {
                 if (redirecting) return;
                 redirecting = true;
-                listening = false;
-                if (rec) { try { rec.stop(); } catch (e) {} }
                 try { sessionStorage.setItem('jv-wake', '1'); } catch (e) {}
                 showVerdict(true);
-                speakText(i18n[currentLang].granted);
+                speakText(i18n[currentLang].granted, currentLang);
                 loginBtnText.textContent = i18n[currentLang].redirecting;
-                loginBtn.classList.remove('listening');
                 loginBtn.style.opacity = '0.8';
                 loginBtn.style.pointerEvents = 'none';
                 setTimeout(() => { window.location.href = REDIRECT_PAGE; }, 1300);
@@ -468,56 +558,32 @@
             function denyAccess() {
                 showVerdict(false);
                 speakText(i18n[currentLang].deniedSpeech, currentLang);
+                errorMsg.textContent = i18n[currentLang].wrongPassword;
+                passwordInput.value = '';
+                passwordInput.focus();
             }
 
-            function startVoice() {
+            function checkPassword() {
                 if (redirecting) return;
-                const t = i18n[currentLang];
-                const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-                if (!SR) { errorMsg.textContent = t.noVoice; return; }
-                try {
-                    rec = new SR();
-                    rec.lang = 'en-US';
-                    rec.continuous = true;
-                    rec.interimResults = true;
-                    rec.onresult = (e) => {
-                        let txt = '';
-                        for (let i = e.resultIndex; i < e.results.length; i++) {
-                            txt += e.results[i][0].transcript + ' ';
-                        }
-                        txt = txt.trim();
-                        if (!txt) return;
-                        if (WAKE.test(txt)) {
-                            goLanding();
-                        } else {
-                            denyAccess();
-                        }
-                    };
-                    rec.onend = () => {
-                        if (!document.hidden && listening && !redirecting) {
-                            try { rec.start(); } catch (e) {}
-                        }
-                    };
-                    rec.onerror = (e) => {
-                        if (e.error === 'not-allowed') {
-                            errorMsg.textContent = i18n[currentLang].micDenied;
-                            listening = false;
-                            loginBtn.classList.remove('listening');
-                            loginBtnText.textContent = i18n[currentLang].loginBtn;
-                        }
-                    };
-                    rec.start();
-                    listening = true;
-                    errorMsg.textContent = '';
-                    loginBtn.classList.add('listening');
-                    loginBtnText.textContent = t.listeningBtn;
-                } catch (e) {
-                    errorMsg.textContent = i18n[currentLang].micFail;
+                const entered = passwordInput.value.trim();
+                if (entered === CORRECT_PASSWORD) {
+                    goLanding();
+                } else {
+                    denyAccess();
                 }
             }
 
-            loginBtn.addEventListener('click', () => {
-                if (!listening) startVoice();
+            loginBtn.addEventListener('click', checkPassword);
+
+            passwordInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    checkPassword();
+                }
+            });
+
+            window.addEventListener('load', () => {
+                setTimeout(() => passwordInput.focus(), 400);
             });
 
             document.addEventListener('contextmenu', (e) => e.preventDefault());
@@ -609,16 +675,6 @@
 
             applyTheme(false);
             applyLanguage('en');
-
-            ['click', 'touchstart', 'keydown'].forEach((ev) => {
-                document.addEventListener(ev, function once() {
-                    if (!listening) startVoice();
-                    document.removeEventListener(ev, once);
-                }, { once: true });
-            });
-            window.addEventListener('load', () => {
-                setTimeout(() => { if (!listening) startVoice(); }, 400);
-            });
 
             window.__verdict = { showVerdict, denyAccess, goLanding };
         })();
