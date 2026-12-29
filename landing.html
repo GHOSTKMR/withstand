@@ -340,107 +340,58 @@
       border-top: 1px solid var(--line);
       border-bottom: 1px solid var(--line);
     }
-    /* subtle accent line at top */
     .trainers-section::before {
-      content: "";
-      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 3px;
       background: linear-gradient(90deg, transparent, var(--brand), transparent);
       opacity: 0.6;
     }
     .trainers-section h2 {
       font-size: 1.9rem; margin-bottom: 8px; letter-spacing: -0.02em;
-      display: flex; align-items: center; gap: 12px;
-      color: var(--ink);
+      display: flex; align-items: center; gap: 12px; color: var(--ink);
     }
-    .trainers-section h2 i {
-      color: var(--brand);
-      font-size: 1.6rem;
-    }
+    .trainers-section h2 i { color: var(--brand); font-size: 1.6rem; }
     .trainers-section .subhead {
       color: var(--muted); font-size: .95rem; margin-bottom: 40px; max-width: 60ch;
     }
 
-    /* ---- Single showcase stage ---- */
     .showcase-stage {
       position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 440px;
-      perspective: 1200px;
+      display: flex; align-items: center; justify-content: center;
+      min-height: 440px; perspective: 1200px;
     }
     .showcase-card {
-      position: relative;
-      width: 360px;
-      max-width: 86vw;
-      border-radius: 18px;
-      padding: 40px 32px 34px;
-      text-align: center;
-      background: var(--bg);
-      border: 1px solid var(--line);
-      box-shadow:
-        0 4px 6px rgba(0,0,0,0.02),
-        0 12px 24px rgba(0,0,0,0.06),
+      position: relative; width: 360px; max-width: 86vw;
+      border-radius: 18px; padding: 40px 32px 34px; text-align: center;
+      background: var(--bg); border: 1px solid var(--line);
+      box-shadow: 0 4px 6px rgba(0,0,0,0.02), 0 12px 24px rgba(0,0,0,0.06),
         0 24px 48px rgba(0,0,0,0.04);
-      overflow: hidden;
-      will-change: transform, opacity;
+      overflow: hidden; will-change: transform, opacity;
       transition: box-shadow .4s ease, border-color .4s ease;
     }
     .showcase-card:hover {
-      box-shadow:
-        0 6px 8px rgba(0,0,0,0.03),
-        0 16px 32px rgba(0,0,0,0.08),
+      box-shadow: 0 6px 8px rgba(0,0,0,0.03), 0 16px 32px rgba(0,0,0,0.08),
         0 32px 64px rgba(0,0,0,0.06);
       border-color: rgba(138,21,56,0.25);
     }
-    /* top accent bar */
     .showcase-card::before {
-      content: "";
-      position: absolute; top: 0; left: 0; right: 0; height: 4px;
+      content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
       background: linear-gradient(90deg, var(--brand), #b8476e, var(--brand));
-      background-size: 200% 100%;
-      animation: accentFlow 4s linear infinite;
+      background-size: 200% 100%; animation: accentFlow 4s linear infinite;
     }
-    @keyframes accentFlow {
-      0% { background-position: 0% 50%; }
-      100% { background-position: 200% 50%; }
-    }
+    @keyframes accentFlow { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
 
-    /* entry/exit animations — smooth corporate slide */
-    .showcase-card.enter-right {
-      animation: enterRight 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    .showcase-card.enter-left {
-      animation: enterLeft 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    .showcase-card.exit-left {
-      animation: exitLeft 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    .showcase-card.exit-right {
-      animation: exitRight 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-    @keyframes enterRight {
-      0%   { opacity: 0; transform: translateX(90px) scale(0.96); }
-      100% { opacity: 1; transform: translateX(0) scale(1); }
-    }
-    @keyframes enterLeft {
-      0%   { opacity: 0; transform: translateX(-90px) scale(0.96); }
-      100% { opacity: 1; transform: translateX(0) scale(1); }
-    }
-    @keyframes exitLeft {
-      0%   { opacity: 1; transform: translateX(0) scale(1); }
-      100% { opacity: 0; transform: translateX(-90px) scale(0.96); }
-    }
-    @keyframes exitRight {
-      0%   { opacity: 1; transform: translateX(0) scale(1); }
-      100% { opacity: 0; transform: translateX(90px) scale(0.96); }
-    }
+    .showcase-card.enter-right { animation: enterRight 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .showcase-card.enter-left { animation: enterLeft 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .showcase-card.exit-left { animation: exitLeft 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .showcase-card.exit-right { animation: exitRight 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @keyframes enterRight { 0% { opacity: 0; transform: translateX(90px) scale(0.96); } 100% { opacity: 1; transform: translateX(0) scale(1); } }
+    @keyframes enterLeft { 0% { opacity: 0; transform: translateX(-90px) scale(0.96); } 100% { opacity: 1; transform: translateX(0) scale(1); } }
+    @keyframes exitLeft { 0% { opacity: 1; transform: translateX(0) scale(1); } 100% { opacity: 0; transform: translateX(-90px) scale(0.96); } }
+    @keyframes exitRight { 0% { opacity: 1; transform: translateX(0) scale(1); } 100% { opacity: 0; transform: translateX(90px) scale(0.96); } }
 
     .showcase-avatar {
-      position: relative;
-      width: 140px; height: 140px; margin: 0 auto 22px;
-      border-radius: 50%; overflow: hidden;
-      background: var(--soft);
+      position: relative; width: 140px; height: 140px; margin: 0 auto 22px;
+      border-radius: 50%; overflow: hidden; background: var(--soft);
       border: 3px solid var(--line);
       transition: border-color .4s ease, box-shadow .4s ease;
       box-shadow: 0 4px 16px rgba(0,0,0,0.06);
@@ -453,10 +404,7 @@
       width: 100%; height: 100%; object-fit: cover; display: block;
       transition: transform .6s cubic-bezier(0.22, 1, 0.36, 1), filter .4s;
     }
-    .showcase-card:hover .showcase-avatar img {
-      transform: scale(1.06);
-      filter: brightness(1.03);
-    }
+    .showcase-card:hover .showcase-avatar img { transform: scale(1.06); filter: brightness(1.03); }
 
     .showcase-name {
       font-size: 1.5rem; font-weight: 700; margin-bottom: 4px;
@@ -473,9 +421,7 @@
       transition: background .3s, color .3s, border-color .3s;
     }
     .showcase-card:hover .showcase-tag {
-      background: rgba(138,21,56,0.06);
-      color: var(--brand);
-      border-color: rgba(138,21,56,0.2);
+      background: rgba(138,21,56,0.06); color: var(--brand); border-color: rgba(138,21,56,0.2);
     }
 
     .showcase-badge {
@@ -491,11 +437,13 @@
       background: linear-gradient(135deg, #6b8cff, #3d5afe); color: #fff;
       box-shadow: 0 2px 8px rgba(61,90,254,0.3);
     }
+    .showcase-badge.barista {
+      background: linear-gradient(135deg, #d97b3a, #b85e1f); color: #fff;
+      box-shadow: 0 2px 8px rgba(184,94,31,0.3);
+    }
 
-    /* Priority accents — subtle gold/silver */
     .showcase-card[data-priority="1"] .showcase-avatar {
-      border-color: #f5b342;
-      box-shadow: 0 4px 20px rgba(245,179,66,0.2);
+      border-color: #f5b342; box-shadow: 0 4px 20px rgba(245,179,66,0.2);
     }
     .showcase-card[data-priority="1"] .showcase-name {
       background: linear-gradient(100deg, #b8860b, #f5b342, #b8860b);
@@ -505,23 +453,16 @@
     }
     @keyframes goldShift { 0% { background-position: 0% 50%; } 100% { background-position: 200% 50%; } }
     .showcase-card[data-priority="2"] .showcase-avatar {
-      border-color: #b0b0b8;
-      box-shadow: 0 4px 20px rgba(160,160,180,0.18);
+      border-color: #b0b0b8; box-shadow: 0 4px 20px rgba(160,160,180,0.18);
     }
 
-    /* progress dots */
-    .showcase-dots {
-      display: flex; justify-content: center; gap: 10px;
-      margin-top: 28px;
-    }
+    .showcase-dots { display: flex; justify-content: center; gap: 10px; margin-top: 28px; }
     .showcase-dots span {
-      width: 8px; height: 8px; border-radius: 50%;
-      background: var(--line);
+      width: 8px; height: 8px; border-radius: 50%; background: var(--line);
       transition: background .3s, transform .3s, box-shadow .3s;
     }
     .showcase-dots span.active {
-      background: var(--brand);
-      box-shadow: 0 0 0 4px rgba(138,21,56,0.12);
+      background: var(--brand); box-shadow: 0 0 0 4px rgba(138,21,56,0.12);
       transform: scale(1.25);
     }
 
@@ -697,24 +638,27 @@
      Priority: Juana first, Marry second, then random
      Marry = Trainer, Uden = Star Performer
      Juana image = juana.png
+     MAGGY ADDED as Barista Trainer with maggy.png
      ============================================================ */
   (function showcasePeople() {
     const PEOPLE = [
       { name: 'Juana', role: 'Senior Trainer', img: 'https://ghostkmr.github.io/chart/juana.png', badge: 'trainer', badgeText: 'Trainer' },
       { name: 'Marry', role: 'Trainer', img: 'https://ghostkmr.github.io/chart/marry.png', badge: 'trainer', badgeText: 'Trainer' },
+      { name: 'Maggy', role: 'Barista Trainer', img: 'https://ghostkmr.github.io/chart/maggy.png', badge: 'barista', badgeText: 'Barista Trainer' },
       { name: 'Nasreen', role: 'Trainer', img: 'https://ghostkmr.github.io/chart/nasreen.png', badge: 'trainer', badgeText: 'Trainer' },
       { name: 'Sonam', role: 'Star Performer', img: 'https://ghostkmr.github.io/chart/sonam.png', badge: 'star', badgeText: 'Star Performer' },
       { name: 'Uden', role: 'Star Performer', img: 'https://ghostkmr.github.io/chart/uden.png', badge: 'star', badgeText: 'Star Performer' },
       { name: 'Manil', role: 'Star Performer', img: 'https://ghostkmr.github.io/chart/manil.png', badge: 'star', badgeText: 'Star Performer' }
     ];
 
-    const firstTwo = PEOPLE.slice(0, 2);
-    const rest = PEOPLE.slice(2);
+    // Priority order: first three are Juana, Marry, Maggy; rest shuffled
+    const firstThree = PEOPLE.slice(0, 3);
+    const rest = PEOPLE.slice(3);
     for (let i = rest.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [rest[i], rest[j]] = [rest[j], rest[i]];
     }
-    const ordered = [...firstTwo, ...rest];
+    const ordered = [...firstThree, ...rest];
 
     const stage = document.getElementById('showcaseStage');
     const dotsWrap = document.getElementById('showcaseDots');
@@ -730,10 +674,20 @@
 
     function buildCard(person, idx) {
       const priority = idx === 0 ? '1' : idx === 1 ? '2' : '';
-      const badgeClass = person.badge === 'star' ? 'star' : 'trainer';
-      const badgeIcon = person.badge === 'star'
-        ? '<i class="fas fa-star"></i> '
-        : '<i class="fas fa-chalkboard-user"></i> ';
+      let badgeClass, badgeIcon, tagText;
+      if (person.badge === 'star') {
+        badgeClass = 'star';
+        badgeIcon = '<i class="fas fa-star"></i> ';
+        tagText = '⭐ Top performer';
+      } else if (person.badge === 'barista') {
+        badgeClass = 'barista';
+        badgeIcon = '<i class="fas fa-mug-hot"></i> ';
+        tagText = '☕ Barista Trainer';
+      } else {
+        badgeClass = 'trainer';
+        badgeIcon = '<i class="fas fa-chalkboard-user"></i> ';
+        tagText = '📋 Certified trainer';
+      }
       const fallback = `data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 fill=%22%23f4f2f3%22/%3E%3Ctext x=%2250%22 y=%2258%22 text-anchor=%22middle%22 font-size=%2228%22 fill=%22%23625d69%22%3E${person.name[0]}%3C/text%3E%3C/svg%3E`;
       const el = document.createElement('div');
       el.className = 'showcase-card';
@@ -746,7 +700,7 @@
         </div>
         <div class="showcase-name">${person.name}</div>
         <div class="showcase-role">${person.role}</div>
-        <span class="showcase-tag">${person.badge === 'star' ? '⭐ Top performer' : '📋 Certified trainer'}</span>
+        <span class="showcase-tag">${tagText}</span>
       `;
       return el;
     }
